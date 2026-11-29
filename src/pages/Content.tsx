@@ -2,11 +2,13 @@
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { Seo, breadcrumbLd, imageUrl } from '../components/Seo';
 import { Media } from '../components/Media';
-import { PageHero, Section, DestCard, PostCard, TourGrid, Chips, VideoEmbed, CtaBand, Breadcrumbs } from '../components/ui';
+import { PageHero, Section, DestCard, PostCard, TourGrid, Chips, VideoEmbed, YouTubeCard, CtaBand, Breadcrumbs } from '../components/ui';
 import { DESTINATIONS, destinationBySlug } from '../data/destinations';
 import { POSTS, POST_CATEGORIES, postBySlug, sortedPosts, type Block, type PostCategory } from '../data/posts';
 import { TOURS, tourBySlug, type Tour } from '../data/tours';
-import { ALBUMS, DRIVE_VIDEOS, YOUTUBE_UPLOADS_PLAYLIST } from '../data/media';
+import { useState } from 'react';
+import { ALBUMS, VIDEO_TOPICS, YOUTUBE_VIDEOS, YOUTUBE_UPLOADS_PLAYLIST, type VideoTopic } from '../data/media';
+import { Gallery } from '../components/Gallery';
 import { LEGACY_PROOF, SITE, SOCIAL } from '../data/site';
 import { GROUPS } from '../data/taxonomy';
 
@@ -96,7 +98,9 @@ export function PostPage() {
     <>
       <Seo title={post.title} description={post.excerpt} image={post.cover}
         jsonLd={[{ '@context': 'https://schema.org', '@type': 'Article', headline: post.title, datePublished: post.date, inLanguage: 'vi', image: imageUrl(post.cover), author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: `${SITE.url}/logo-512.png` } } },
-          breadcrumbLd([{ name: 'Trang chủ', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }])]} />
+          breadcrumbLd([{ name: 'Trang chủ', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path: `/blog/${post.slug}` }]),
+          ...post.body.filter((b) => b.t === 'faq').map((b) => ({ '@context': 'https://schema.org', '@type': 'FAQPage',
+            mainEntity: b.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }))]} />
       <article className="mx-auto max-w-3xl px-4 pt-12 lg:pt-16">
         <Breadcrumbs items={[{ name: 'Trang chủ', to: '/' }, { name: 'Blog', to: '/blog' }, { name: POST_CATEGORIES[post.category].name, to: `/blog?muc=${post.category}` }]} />
         <h1 className="mt-2 font-display text-[30px] font-extrabold leading-9 lg:text-[40px] lg:leading-[46px]">{post.title}</h1>
@@ -118,6 +122,17 @@ function PostBlock({ b }: { b: Block }) {
     case 'list': return <ul className="list-disc space-y-1.5 pl-5">{b.items.map((i) => <li key={i}>{i}</li>)}</ul>;
     case 'img': return <figure><Media k={b.media} className="h-60 w-full rounded-lg lg:h-96" sizes="(max-width: 768px) 100vw, 768px" />{b.caption && <figcaption className="mt-1.5 text-sm text-mountain">{b.caption}</figcaption>}</figure>;
     case 'note': return <p className="rounded-lg bg-cream p-4 text-[15px] leading-[23px]">{b.text}</p>;
+    case 'faq': return (
+      <div className="space-y-2 pt-2">
+        <h2 className="font-display text-2xl font-bold leading-8">Hỏi nhanh</h2>
+        {b.items.map((f) => (
+          <details key={f.q} className="rounded-lg border-[1.5px] border-line bg-white px-4 py-3">
+            <summary className="cursor-pointer font-bold">{f.q}</summary>
+            <p className="mt-2 text-[16px] leading-[26px]">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    );
     case 'sources': return <div className="text-[15px]"><strong>Nguồn</strong><ul className="mt-1 space-y-1">{b.items.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className="underline">{s.label}</a></li>)}</ul></div>;
   }
 }
@@ -132,33 +147,22 @@ export function Share() {
       </PageHero>
 
       <Section id="video" className="scroll-mt-20">
-        <h2 className="mb-1 font-display text-2xl font-bold">Video</h2>
-        <p className="mb-4 text-mountain">Danh sách phát tự cập nhật theo kênh YouTube PHƯỢT MỸ TV.</p>
-        <div className="grid gap-5 lg:grid-cols-2">
-          <div>
-            <VideoEmbed title="Kênh YouTube PHƯỢT MỸ TV" src={`https://www.youtube-nocookie.com/embed/videoseries?list=${YOUTUBE_UPLOADS_PLAYLIST}&autoplay=1`} poster={<Media k="doanYosemite" className="h-full w-full" sizes="(max-width: 1024px) 100vw, 600px" />} />
-            <a href={SOCIAL.find((s) => s.key === 'youtube')!.href} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-[44px] items-center font-bold underline">Mở kênh YouTube PHƯỢT MỸ TV</a>
-          </div>
-          {DRIVE_VIDEOS.map((v, i) => (
-            <div key={v.id}>
-              <VideoEmbed title={v.title} src={`https://drive.google.com/file/d/${v.id}/preview`} poster={<Media k={(['caravanTuyet', 'doanArizona', 'buaToiDoan'] as const)[i % 3]} className="h-full w-full" sizes="(max-width: 1024px) 100vw, 600px" />} />
-              <p className="mt-2 font-bold">{v.title}</p>
-              <p className="text-sm text-mountain">{v.note}</p>
-            </div>
-          ))}
-        </div>
+        <h2 className="mb-1 font-display text-2xl font-bold">Video từ kênh PHƯỢT MỸ TV</h2>
+        <p className="mb-3 text-mountain">Video xem trực tiếp từ YouTube nên trang vẫn nhẹ. Bấm vào ảnh để phát.</p>
+        <VideoList />
+        <a href={SOCIAL.find((s) => s.key === 'youtube')!.href} target="_blank" rel="noopener noreferrer"
+          className="mt-5 inline-flex min-h-[48px] items-center rounded-lg border-[1.5px] border-navy px-5 font-bold">Xem tất cả trên YouTube và đăng ký kênh</a>
       </Section>
 
       <Section id="album" className="scroll-mt-20">
-        <h2 className="mb-4 font-display text-2xl font-bold">Album ảnh theo chuyến</h2>
-        <div className="space-y-8">
+        <h2 className="mb-1 font-display text-2xl font-bold">Album ảnh theo chuyến</h2>
+        <p className="mb-4 text-mountain">{ALBUMS.reduce((n, a) => n + a.photos.length, 0)} ảnh thật từ các đoàn. Bấm ảnh để xem lớn.</p>
+        <div className="space-y-10">
           {ALBUMS.map((a) => (
             <div key={a.title}>
               <h3 className="font-display text-xl font-bold">{a.title}</h3>
-              <p className="mb-2 text-sm text-mountain">{a.note}</p>
-              <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
-                {a.photos.map((ph, i) => <Media key={ph} k={ph} className={`${i === 0 ? 'col-span-2 h-56 lg:col-span-1' : 'h-40'} w-full rounded-lg lg:h-60`} sizes="(max-width: 1024px) 50vw, 400px" />)}
-              </div>
+              <p className="mb-3 text-sm text-mountain">{a.note} · {a.photos.length} ảnh</p>
+              <Gallery photos={a.photos} />
             </div>
           ))}
         </div>
@@ -187,3 +191,33 @@ export function Share() {
   );
 }
 
+
+/* Danh sách video có lọc theo chủ đề; ô đầu là danh sách phát tự cập nhật video mới nhất */
+function VideoList() {
+  const [topic, setTopic] = useState<VideoTopic | 'all'>('all');
+  const list = YOUTUBE_VIDEOS.filter((v) => topic === 'all' || v.topic === topic);
+  const tabs: [VideoTopic | 'all', string][] = [['all', 'Tất cả'], ...(Object.entries(VIDEO_TOPICS) as [VideoTopic, string][])];
+  return (
+    <>
+      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] lg:mx-0 lg:px-0" role="tablist">
+        {tabs.map(([k, label]) => (
+          <button key={k} type="button" role="tab" aria-selected={topic === k} onClick={() => setTopic(k)}
+            className={`flex h-11 shrink-0 items-center rounded-full border-[1.5px] px-4 text-sm font-bold ${topic === k ? 'border-navy bg-navy text-cream' : 'border-line bg-white'}`}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {topic === 'all' && (
+          <div>
+            <VideoEmbed title="Video mới nhất kênh PHƯỢT MỸ TV"
+              src={`https://www.youtube-nocookie.com/embed/videoseries?list=${YOUTUBE_UPLOADS_PLAYLIST}&autoplay=1`}
+              poster={<Media k="heroUtah" className="h-full w-full" sizes="(max-width: 1024px) 100vw, 400px" />} />
+            <p className="mt-2 font-bold leading-[22px]">Video mới nhất (tự cập nhật)</p>
+          </div>
+        )}
+        {list.map((v) => <YouTubeCard key={v.id} id={v.id} title={v.title} />)}
+      </div>
+    </>
+  );
+}

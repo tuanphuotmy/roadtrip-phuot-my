@@ -32,6 +32,7 @@ export interface Tour {
   gallery?: MediaKey[];
   overview: string;
   highlights: { title: string; text: string }[];
+  spots?: { name: string; text: string; image: MediaKey }[]; // điểm tham quan đặc sắc, có ảnh
   itinerary?: Day[];
   itineraryNote?: string;
   included?: string[];
@@ -76,6 +77,16 @@ export const TOURS: Tour[] = [
     featured: true,
     overview:
       'Trong 14 ngày, đoàn đi qua hai quốc gia Bắc Mỹ: từ Seattle bên bờ Thái Bình Dương, làng Bavaria Leavenworth giữa dãy Cascade, nhà máy Boeing Everett, vượt biên giới ở Peace Arch sang Vancouver, đi phà ra đảo Victoria, qua thung lũng rượu vang Okanagan, lên dãy Rockies với Banff, Lake Louise và sông băng Columbia, rồi quay về Mỹ qua Glacier National Park, vùng đất người Blackfeet và kết thúc ở Yellowstone.',
+    spots: [
+      { name: 'Seattle', text: 'Pike Place Market, Space Needle và quán Starbucks đầu tiên.', image: 'doanSeattle' },
+      { name: 'Boeing Everett', text: 'Dây chuyền lắp ráp 747, 777, 787 và Future of Flight.', image: 'doanBoeing' },
+      { name: 'Phà BC Ferries', text: 'Vượt eo biển sang đảo Vancouver, ngắm biển từ boong tàu.', image: 'doanPhaCanada' },
+      { name: 'Victoria', text: 'Thủ phủ British Columbia, khách sạn Empress, vườn Butchart.', image: 'doanVictoria' },
+      { name: 'Kelowna – Okanagan', text: 'Thung lũng rượu vang bên hồ Okanagan.', image: 'doanKelowna' },
+      { name: 'Banff & Rockies', text: 'Lake Louise, Moraine Lake, Icefields Parkway.', image: 'doanAlberta' },
+      { name: 'Glacier National Park', text: 'Cung đường Going-to-the-Sun giữa núi băng Montana.', image: 'illusGlacier' },
+      { name: 'Yellowstone', text: 'Mạch nước phun Old Faithful, hồ Grand Prismatic.', image: 'doanOldFaithful' },
+    ],
     highlights: [
       { title: 'Hai quốc gia một hành trình', text: 'Mỹ và Canada, qua nhiều bang và tỉnh bang.' },
       { title: 'Dãy Rockies mùa thu', text: 'Banff, Lake Louise, Icefields Parkway, Glacier National Park.' },
@@ -145,6 +156,16 @@ export const TOURS: Tour[] = [
     featured: true,
     overview:
       'Hành trình caravan 10 ngày qua cung đường biển Thái Bình Dương và vùng núi rừng Nam Bắc California: San Francisco, thung lũng rượu Napa, hồ Lake Tahoe, bảo tàng xe cổ ở Reno, cung đường 395, Thung Lũng Chết, rừng cây khổng lồ Sequoia, Yosemite, Big Sur và Silicon Valley.',
+    spots: [
+      { name: 'Napa Valley', text: 'Trang trại nho và hầm rượu, ngày lái xe đầu tiên.', image: 'doanNapaBang' },
+      { name: 'Lake Tahoe', text: 'Hồ núi xanh giữa rừng thông dãy Sierra Nevada.', image: 'illusLake' },
+      { name: 'Bảo tàng xe cổ', text: 'Một trong những bộ sưu tập xe cổ lớn nhất, ở Reno.', image: 'doanBaoTangXe' },
+      { name: 'Death Valley', text: 'Badwater Basin (-86 m), Zabriskie Point, Artist\'s Palette.', image: 'illusDesert' },
+      { name: 'Sequoia', text: 'Rừng cây cổ thụ khổng lồ, cây General Sherman.', image: 'illusForest' },
+      { name: 'Yosemite', text: 'Thác nước, vách đá El Capitan và Half Dome.', image: 'doanYosemite' },
+      { name: 'Big Sur', text: 'Cung đường biển Highway 1 và cầu Bixby.', image: 'illusCoast' },
+      { name: 'Silicon Valley', text: 'Ghé trụ sở Google, Meta, Apple Park.', image: 'doanMeta' },
+    ],
     highlights: [
       { title: 'Hơn 3.000 km đường bộ', text: 'Khoảng 50 giờ xe qua những cung đường đẹp nhất California.' },
       { title: '3 vườn quốc gia', text: 'Death Valley, Sequoia và Yosemite.' },
@@ -217,6 +238,12 @@ export const TOURS: Tour[] = [
     featured: true,
     overview:
       'Sản phẩm chủ lực của Phượt Mỹ cho người lần đầu đi Mỹ: một chuyến đi cả hai bờ nước Mỹ, lịch khởi hành cố định, có trưởng đoàn. Lịch trình chi tiết năm 2027 đang được hoàn thiện — để lại thông tin, Phượt Mỹ gửi ngay khi có.',
+    spots: [
+      { name: 'New York', text: 'Thành phố không ngủ của bờ Đông.', image: 'illusCity' },
+      { name: 'Washington DC', text: 'Thủ đô nước Mỹ, đẹp nhất mùa hoa anh đào.', image: 'hoaAnhDaoDC' },
+      { name: 'Las Vegas', text: 'Thành phố ánh đèn giữa sa mạc Nevada.', image: 'lasVegas' },
+      { name: 'Grand Canyon', text: 'Hẻm núi lớn nhất nước Mỹ.', image: 'illusCanyon' },
+    ],
     highlights: [
       { title: 'Hai bờ nước Mỹ', text: 'Bờ Đông và bờ Tây trong một chuyến.' },
       { title: 'Hai hạng dịch vụ', text: '3★ tiết kiệm hoặc 4★ thoải mái hơn.' },
@@ -274,6 +301,15 @@ export const TOURS: Tour[] = [
     gallery: ['doanArizona', 'vachDaDo', 'lasVegas'],
     overview:
       'Một chương trình cố định cho nhóm riêng từ Việt Nam, cùng điểm đầu và điểm cuối, đi qua California, Nevada (Las Vegas), Arizona và Utah. Nhóm càng nhỏ càng linh hoạt nhịp đi.',
+    spots: [
+      { name: 'Las Vegas', text: 'Điểm đầu hành trình, thành phố giữa sa mạc.', image: 'lasVegas' },
+      { name: 'Zion', text: 'Vách đá đỏ trắng và con đường nhựa đỏ đặc trưng.', image: 'xeZion' },
+      { name: 'Antelope Canyon', text: 'Hẻm núi khe cát đỏ, đi cùng hướng dẫn viên Navajo.', image: 'doanAntelope' },
+      { name: 'Glen Canyon – Page', text: 'Đập Glen Canyon và hồ Powell.', image: 'heroGlenCanyon' },
+      { name: 'Monument Valley', text: 'Những khối đá đỏ biểu tượng miền Tây.', image: 'monumentValley' },
+      { name: 'Route 66', text: 'Con đường huyền thoại qua Kingman, Arizona.', image: 'doanRoute66' },
+      { name: 'Arches', text: 'Hơn 2.000 vòm đá tự nhiên ở Utah.', image: 'archesVom' },
+    ],
     highlights: [
       { title: 'Không ghép khách lạ', text: 'Cả xe là gia đình, bạn bè của anh chị.' },
       { title: 'Nơi ở chọn lọc', text: 'Khách sạn 4★ hoặc homestay đặc biệt.' },
@@ -377,6 +413,12 @@ export const TOURS: Tour[] = [
     price: { text: 'Từ 65 triệu', note: 'Cho 2 người, đã gồm thuê xe 7 ngày.' },
     image: 'vachDaDo',
     overview: 'Lịch trình mẫu tự lái qua các công viên quốc gia vùng Utah – Arizona – Nevada, khách sạn 3–4 sao chọn lọc, lịch trình linh hoạt. Liên hệ để nhận lịch trình chi tiết.',
+    spots: [
+      { name: 'Grand Canyon', text: 'Hẻm núi lớn nhất nước Mỹ.', image: 'illusCanyon' },
+      { name: 'Antelope Canyon', text: 'Hẻm núi khe cát đỏ ở Page.', image: 'doanAntelope' },
+      { name: 'Monument Valley', text: 'Khối đá đỏ trên đất Navajo.', image: 'monumentValley' },
+      { name: 'Đường xuyên Arizona', text: 'Những cung đường thẳng tắp giữa các mesa.', image: 'duongArizona' },
+    ],
     highlights: [
       { title: '5+ công viên quốc gia', text: 'Grand Canyon, Zion, Bryce Canyon.' },
       { title: 'Antelope Canyon & Horseshoe Bend', text: 'Hai điểm chụp ảnh nổi tiếng gần Page, Arizona.' },

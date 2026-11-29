@@ -2,13 +2,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { Seo } from '../components/Seo';
 import { Media } from '../components/Media';
+import { HeroSlider } from '../components/HeroSlider';
 import { Icon } from '../components/Icon';
-import { Section, SectionHead, TourRail, PostCard, DestCard, VideoEmbed, CtaBand } from '../components/ui';
+import { Section, SectionHead, TourRail, PostCard, DestCard, YouTubeCard, CtaBand } from '../components/ui';
 import { GROUPS } from '../data/taxonomy';
 import { TOURS, sortTours, isBookable } from '../data/tours';
 import { DESTINATIONS } from '../data/destinations';
 import { sortedPosts } from '../data/posts';
-import { ALBUMS, YOUTUBE_UPLOADS_PLAYLIST } from '../data/media';
+import { ALBUMS, YOUTUBE_VIDEOS } from '../data/media';
 import { CONTACT, LEGACY_PROOF, SITE, SOCIAL } from '../data/site';
 
 const TYPE_ICON: Record<string, string> = {
@@ -19,15 +20,18 @@ const TYPE_ICON: Record<string, string> = {
   'theo-mua': 'leaf',
 };
 
+// 4 ảnh đoàn đứng cùng dàn xe — đổi ảnh: sửa danh sách này
+const HERO_SLIDES = ['heroUtah', 'heroNapa', 'heroRedCanyon', 'heroGlenCanyon'] as const;
+
 export default function Home() {
   const onSale = sortTours(TOURS.filter(isBookable));
   return (
     <>
-      <Seo title={SITE.name} description={SITE.description} image="caravanTuyet" />
+      <Seo title={SITE.name} description={SITE.description} image="heroUtah" />
 
       {/* Đầu trang: ảnh thật + thông điệp */}
       <section className="lg:relative">
-        <Media k="caravanTuyet" priority className="h-[300px] w-full sm:h-[420px] lg:h-[620px]" sizes="100vw" />
+        <HeroSlider slides={HERO_SLIDES} className="h-[300px] w-full sm:h-[420px] lg:h-[620px]" />
         <div className="bg-navy px-4 pb-7 pt-6 text-cream lg:absolute lg:bottom-10 lg:left-[max(1.5rem,calc((100vw-1200px)/2+1.5rem))] lg:max-w-xl lg:rounded-2xl lg:p-8">
           <p className="text-[13px] font-bold uppercase tracking-wider text-sky">Road trip · Tour ghép · Tour riêng</p>
           <h1 className="mt-3 font-display text-[38px] font-extrabold leading-[44px] lg:text-[52px] lg:leading-[58px]">Đi để sống, không để xem</h1>
@@ -36,7 +40,6 @@ export default function Home() {
             <Link to="/tour" className="flex h-[52px] items-center justify-center rounded-lg bg-cream px-6 font-bold text-navy">Xem tour đang mở bán</Link>
             <a href={CONTACT.zalo.href} className="flex h-[52px] items-center justify-center rounded-lg border-2 border-cream px-6 font-bold">Tư vấn Zalo {CONTACT.zalo.label}</a>
           </div>
-          <p className="mt-3 text-xs opacity-85">Ảnh thật từ đoàn caravan Phượt Mỹ</p>
         </div>
       </section>
 
@@ -111,12 +114,8 @@ export default function Home() {
       {/* Video */}
       <Section>
         <SectionHead title="Góc chia sẻ" sub="Video mới nhất trên kênh YouTube PHƯỢT MỸ TV" more={{ to: '/goc-chia-se', label: 'Xem thêm' }} />
-        <div className="max-w-3xl">
-          <VideoEmbed
-            title="Video mới nhất kênh PHƯỢT MỸ TV"
-            src={`https://www.youtube-nocookie.com/embed/videoseries?list=${YOUTUBE_UPLOADS_PLAYLIST}&autoplay=1`}
-            poster={<Media k="doanYosemite" className="h-full w-full" sizes="(max-width: 768px) 100vw, 768px" />}
-          />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {YOUTUBE_VIDEOS.slice(0, 3).map((v) => <YouTubeCard key={v.id} id={v.id} title={v.title} />)}
         </div>
       </Section>
 

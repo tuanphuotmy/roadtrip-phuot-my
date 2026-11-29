@@ -155,6 +155,8 @@ function Footer() {
       <div className="border-t border-mountain">
         <div className="mx-auto flex max-w-page flex-wrap gap-x-4 gap-y-1 px-4 py-4 text-xs lg:px-6">
           <span>© {new Date().getFullYear()} {SITE.legalName}</span>
+          <Link to="/hoi-dap" className="text-cream">Hỏi đáp</Link>
+          <Link to="/so-sanh-tour" className="text-cream">So sánh tour</Link>
           <Link to="/dieu-khoan-dich-vu" className="text-cream">Điều khoản dịch vụ</Link>
           <Link to="/chinh-sach-bao-mat" className="text-cream">Chính sách bảo mật</Link>
         </div>

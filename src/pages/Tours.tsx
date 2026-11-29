@@ -1,4 +1,4 @@
-import { Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { Seo, breadcrumbLd } from '../components/Seo';
 import { Media } from '../components/Media';
 import { PageHero, Section, TourGrid, Chips, CtaBand } from '../components/ui';
@@ -30,7 +30,10 @@ export function TourList() {
         <GroupChips group="loai-hinh" />
       </PageHero>
       <Section className="!pt-6">
-        <p className="mb-3 text-sm text-mountain">{bookable.length} tour đang bán</p>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <p className="text-sm text-mountain">{bookable.length} tour đang bán</p>
+          <Link to="/so-sanh-tour" className="flex min-h-[44px] items-center text-sm font-bold underline">So sánh các tour</Link>
+        </div>
         <TourGrid tours={bookable} />
       </Section>
       {samples.length > 0 && (

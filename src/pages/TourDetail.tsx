@@ -79,6 +79,22 @@ export default function TourDetail() {
             </ul>
           </Block>
 
+          {tour.spots && (
+            <Block title="Điểm tham quan nổi bật">
+              <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+                {tour.spots.map((p) => (
+                  <li key={p.name} className="w-[78%] shrink-0 snap-start overflow-hidden rounded-lg border-[1.5px] border-line bg-white sm:w-auto">
+                    <Media k={p.image} className="h-40 w-full" sizes="(max-width: 640px) 80vw, 320px" />
+                    <div className="p-3">
+                      <strong className="font-display text-lg">{p.name}</strong>
+                      <p className="mt-0.5 text-[15px] leading-[22px] text-mountain">{p.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
+
           {tour.itinerary && (
             <Block title="Lịch trình">
               {tour.itineraryNote && <p className="mb-2 text-sm text-mountain">{tour.itineraryNote}</p>}

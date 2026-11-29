@@ -1,6 +1,7 @@
 // BÀI VIẾT — 3 chuyên mục: điểm đến · hành trình (nhật ký ảnh từng đoàn) · cẩm nang.
 // Mỗi bài là danh sách khối nội dung, thêm bài mới chỉ cần thêm 1 phần tử.
 import type { MediaKey } from './media';
+import { GUIDE_POSTS } from './posts-guides';
 
 export type PostCategory = 'diem-den' | 'hanh-trinh' | 'cam-nang';
 export const POST_CATEGORIES: Record<PostCategory, { name: string; short: string }> = {
@@ -15,7 +16,8 @@ export type Block =
   | { t: 'list'; items: string[] }
   | { t: 'img'; media: MediaKey; caption?: string }
   | { t: 'note'; text: string }
-  | { t: 'sources'; items: { label: string; href: string }[] };
+  | { t: 'sources'; items: { label: string; href: string }[] }
+  | { t: 'faq'; items: { q: string; a: string }[] }; // hỏi đáp: hiện trên trang + dữ liệu FAQ cho Google
 
 export interface Post {
   slug: string;
@@ -29,7 +31,7 @@ export interface Post {
   relatedTours?: string[];
 }
 
-export const POSTS: Post[] = [
+const BASE_POSTS: Post[] = [
   {
     slug: 'visa-canada-khi-di-duong-bo-tu-my',
     title: 'Đi từ Mỹ sang Canada bằng đường bộ: cần visa Canada, không dùng eTA',
@@ -154,6 +156,8 @@ export const POSTS: Post[] = [
     ],
   },
 ];
+
+export const POSTS: Post[] = [...BASE_POSTS, ...GUIDE_POSTS];
 
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug);
 export const sortedPosts = () => [...POSTS].sort((a, b) => b.date.localeCompare(a.date));

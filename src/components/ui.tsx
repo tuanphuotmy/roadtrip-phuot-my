@@ -2,6 +2,7 @@ import { useState, type ReactNode, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { STATUS_LABEL, type Tour } from '../data/tours';
 import { POST_CATEGORIES, type Post } from '../data/posts';
+import { ytThumb } from '../data/media';
 import type { Destination } from '../data/destinations';
 import { CONTACT, SITE } from '../data/site';
 import { Media } from './Media';
@@ -79,6 +80,9 @@ export function TourCard({ tour, compact }: { tour: Tour; compact?: boolean }) {
         <span className="text-[13px] text-mountain">{tour.duration}{tour.style ? ` · ${tour.style}` : ''}</span>
         <h3 className="font-display text-xl font-bold leading-[26px] group-hover:underline">{tour.name}</h3>
         <p className="text-sm leading-5 text-mountain">{tour.route.join(' · ')}</p>
+        {tour.departures?.[0] && (
+          <p className="flex items-center gap-1.5 text-sm"><Icon name="calendar" size={16} className="text-mountain" /><span><strong>Khởi hành:</strong> {tour.departures[0].date}</span></p>
+        )}
         <div className="mt-auto flex items-center justify-between border-t border-line pt-3">
           <span className="text-[17px] font-bold">{tour.price.text}</span>
           <span className="flex items-center text-sm font-bold">Xem<Icon name="chevronRight" size={18} /></span>
@@ -163,6 +167,20 @@ export function VideoEmbed({ src, title, poster }: { src: string; title: string;
           </span>
         </button>
       )}
+    </div>
+  );
+}
+
+/* ---------- Video YouTube: ảnh bìa từ YouTube, bấm mới tải khung phát ---------- */
+export function YouTubeCard({ id, title }: { id: string; title: string }) {
+  return (
+    <div>
+      <VideoEmbed
+        title={title}
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+        poster={<img src={ytThumb(id)} alt="" loading="lazy" decoding="async" width={480} height={360} className="h-full w-full object-cover" />}
+      />
+      <p className="mt-2 font-bold leading-[22px]">{title}</p>
     </div>
   );
 }

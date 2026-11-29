@@ -14,7 +14,7 @@ function sitemap(): Plugin {
     apply: 'build',
     buildStart() {
       const paths = [
-        '/', '/tour', '/diem-den', '/blog', '/goc-chia-se', '/ve-phuot-my', '/dai-ly', '/lien-he',
+        '/', '/tour', '/diem-den', '/blog', '/goc-chia-se', '/ve-phuot-my', '/dai-ly', '/lien-he', '/hoi-dap', '/so-sanh-tour',
         ...Object.entries(GROUPS).flatMap(([g, v]) => v.terms.map((t) => `/${g}/${t.slug}`)),
         ...TOURS.map((t) => `/tour/${t.slug}`),
         ...DESTINATIONS.map((d) => `/diem-den/${d.slug}`),

@@ -5,6 +5,7 @@ import TourDetail from '../pages/TourDetail';
 import { TourList, CategoryPage } from '../pages/Tours';
 import { Destinations, DestinationDetail, Blog, PostPage, Share } from '../pages/Content';
 import { About, Agents, Contact, Legal, NotFound } from '../pages/Info';
+import { Faq, Compare } from '../pages/Extra';
 
 // Đường dẫn cũ → mới (giữ SEO)
 function LegacyDestination() {
@@ -29,6 +30,8 @@ const routes: RouteObject[] = [
   { path: '/goc-chia-se', element: <Share /> },
   { path: '/ve-phuot-my', element: <About /> },
   { path: '/about', element: <Navigate to="/ve-phuot-my" replace /> },
+  { path: '/hoi-dap', element: <Faq /> },
+  { path: '/so-sanh-tour', element: <Compare /> },
   { path: '/dai-ly', element: <Agents /> },
   { path: '/lien-he', element: <Contact /> },
   { path: '/contact', element: <Navigate to="/lien-he" replace /> },

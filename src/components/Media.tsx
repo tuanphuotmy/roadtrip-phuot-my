@@ -48,7 +48,7 @@ export function Media({ k, className = '', sizes = '(max-width: 768px) 100vw, 50
 
 // Tranh vẽ đơn giản theo chủ đề, dùng đúng 5 màu thương hiệu
 function Illustration({ theme }: { theme: IllusTheme }) {
-  const sky = { graduation: '#54BCC0', river: '#FBEDBC', autumn: '#54BCC0', ocean: '#54BCC0', canyon: '#FBEDBC', geyser: '#54BCC0' }[theme];
+  const sky = { graduation: '#54BCC0', river: '#FBEDBC', autumn: '#54BCC0', ocean: '#54BCC0', canyon: '#FBEDBC', geyser: '#54BCC0', desert: '#FBEDBC', forest: '#54BCC0', lake: '#FBEDBC', coast: '#54BCC0', city: '#FBEDBC' }[theme];
   return (
     <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
       <rect width="400" height="260" fill={sky} />
@@ -113,6 +113,61 @@ function Illustration({ theme }: { theme: IllusTheme }) {
           <ellipse cx="200" cy="215" rx="95" ry="16" fill="#54BCC0" />
           <ellipse cx="200" cy="215" rx="45" ry="8" fill="#FBEDBC" />
           <path d="M195 200 C185 160 215 130 200 80 C220 120 205 160 210 200Z" fill="#FBEDBC" opacity=".9" />
+        </>
+      )}
+      {theme === 'desert' && (
+        <>
+          <circle cx="310" cy="62" r="30" fill="#FDF8E4" />
+          <path d="M0 150 L80 120 L150 140 L230 105 L320 135 L400 120 V260 H0Z" fill="#66756E" />
+          <path d="M0 200 Q90 160 180 195 T400 185 V260 H0Z" fill="#D8D1AA" />
+          <path d="M0 232 Q120 205 230 230 T400 222 V260 H0Z" fill="#1A4760" opacity=".9" />
+          <path d="M60 236 L340 222" stroke="#FDF8E4" strokeWidth="3" strokeDasharray="14 10" />
+        </>
+      )}
+      {theme === 'forest' && (
+        <>
+          <path d="M0 170 L70 120 L140 160 L220 110 L300 150 L400 115 V260 H0Z" fill="#1A4760" />
+          {[40, 110, 190, 270, 350].map((x, k) => (
+            <g key={x}>
+              <rect x={x - 9} y={110 + (k % 2) * 15} width="18" height="150" fill="#66756E" />
+              <path d={`M${x} ${55 + (k % 2) * 15} L${x + 38} ${150 + (k % 2) * 15} H${x - 38}Z`} fill="#4E9D7E" />
+            </g>
+          ))}
+          <rect x="0" y="235" width="400" height="25" fill="#0F3446" />
+        </>
+      )}
+      {theme === 'lake' && (
+        <>
+          <path d="M0 150 L90 70 L150 120 L230 55 L320 115 L400 80 V170 H0Z" fill="#1A4760" />
+          <path d="M70 88 L90 70 L110 88Z M210 72 L230 55 L250 72Z" fill="#FDF8E4" />
+          <path d="M0 165 L400 165 V215 H0Z" fill="#54BCC0" />
+          <path d="M40 185 H140 M200 195 H330" stroke="#FDF8E4" strokeWidth="3" opacity=".7" />
+          <path d="M0 210 Q100 200 200 215 T400 208 V260 H0Z" fill="#4E9D7E" />
+        </>
+      )}
+      {theme === 'coast' && (
+        <>
+          <path d="M0 175 H400 V260 H0Z" fill="#1A4760" />
+          <path d="M240 80 L400 60 V260 H300 Q270 200 250 175Z" fill="#66756E" />
+          <path d="M0 120 L90 95 L170 130 V175 H0Z" fill="#4E9D7E" />
+          <path d="M150 140 H300" stroke="#FDF8E4" strokeWidth="8" />
+          <path d="M175 140 Q225 100 275 140" stroke="#FDF8E4" strokeWidth="5" fill="none" />
+          {[185, 205, 225, 245, 265].map((x) => <path key={x} d={`M${x} 140 V175`} stroke="#FDF8E4" strokeWidth="3" />)}
+          <path d="M0 210 Q60 200 120 212 T240 208" stroke="#54BCC0" strokeWidth="3" fill="none" />
+        </>
+      )}
+      {theme === 'city' && (
+        <>
+          <circle cx="80" cy="60" r="24" fill="#FDF8E4" />
+          {[[20, 120], [70, 80], [120, 140], [170, 60], [230, 110], [280, 90], [340, 130]].map(([x, y]) => (
+            <g key={x}>
+              <rect x={x} y={y} width="48" height={260 - y} fill="#1A4760" />
+              {Array.from({ length: Math.floor((200 - y) / 26) }).map((_, r) => (
+                <rect key={r} x={x + 10} y={y + 14 + r * 26} width="28" height="8" fill="#FBEDBC" opacity=".7" />
+              ))}
+            </g>
+          ))}
+          <rect x="0" y="230" width="400" height="30" fill="#0F3446" />
         </>
       )}
     </svg>
