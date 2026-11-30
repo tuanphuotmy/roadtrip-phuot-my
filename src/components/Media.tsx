@@ -1,4 +1,4 @@
-import { MEDIA, type MediaKey, type IllusTheme } from '../data/media';
+import { MEDIA, photoLabel, type MediaKey, type IllusTheme } from '../data/media';
 
 import { asset } from '../data/asset';
 
@@ -40,7 +40,7 @@ export function Media({ k, className = '', sizes = '(max-width: 768px) 100vw, 50
         style={position ? { objectPosition: position } : undefined}
       />
       {showCaption && m.caption && (
-        <figcaption className="absolute left-2 bottom-2 rounded bg-navy/80 px-2 py-0.5 text-xs text-cream">Ảnh thật · {m.caption}</figcaption>
+        <figcaption className="absolute left-2 bottom-2 rounded bg-navy/80 px-2 py-0.5 text-xs text-cream">{photoLabel(m.caption)}</figcaption>
       )}
     </figure>
   );

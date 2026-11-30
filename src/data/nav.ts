@@ -46,7 +46,7 @@ export const NAV: NavGroup[] = [
     to: '/goc-chia-se',
     items: [
       { label: 'Video', note: 'YouTube PHƯỢT MỸ TV, clip đoàn', to: '/goc-chia-se#video' },
-      { label: 'Album ảnh', note: 'Ảnh thật theo từng chuyến', to: '/goc-chia-se#album' },
+      { label: 'Album ảnh', note: 'Ảnh đoàn theo từng chuyến', to: '/goc-chia-se#album' },
       { label: 'Cảm nhận khách', note: 'Lời kể từ các đoàn', to: '/goc-chia-se#cam-nhan' },
     ],
   },

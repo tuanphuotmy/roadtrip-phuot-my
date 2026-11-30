@@ -21,9 +21,11 @@ const TYPE_ICON: Record<string, string> = {
 };
 
 // 4 ảnh đoàn đứng cùng dàn xe — đổi ảnh: sửa danh sách này
-const HERO_SLIDES = ['heroUtah', 'heroNapa', 'heroRedCanyon', 'heroGlenCanyon'] as const;
+const HERO_SLIDES = ['heroBanner', 'heroZion', 'heroFlagstaff', 'heroXepHang', 'heroUtah', 'heroNapa', 'heroRedCanyon'] as const;
 
 export default function Home() {
+  // Slide banner đã có chữ riêng: ẩn khung tiêu đề nổi trên máy tính để không đè chữ
+  const [slide, setSlide] = useState<string>(HERO_SLIDES[0]);
   const onSale = sortTours(TOURS.filter(isBookable));
   return (
     <>
@@ -31,8 +33,8 @@ export default function Home() {
 
       {/* Đầu trang: ảnh thật + thông điệp */}
       <section className="lg:relative">
-        <HeroSlider slides={HERO_SLIDES} className="h-[300px] w-full sm:h-[420px] lg:h-[620px]" />
-        <div className="bg-navy px-4 pb-7 pt-6 text-cream lg:absolute lg:bottom-10 lg:left-[max(1.5rem,calc((100vw-1200px)/2+1.5rem))] lg:max-w-xl lg:rounded-2xl lg:p-8">
+        <HeroSlider slides={HERO_SLIDES} onIndex={setSlide} className="h-[300px] w-full sm:h-[420px] lg:h-[620px]" />
+        <div className={`bg-navy px-4 pb-7 pt-6 text-cream transition-opacity duration-700 lg:absolute lg:bottom-10 lg:left-[max(1.5rem,calc((100vw-1200px)/2+1.5rem))] lg:max-w-xl lg:rounded-2xl lg:p-8 ${slide === 'heroBanner' ? 'lg:pointer-events-none lg:opacity-0' : ''}`}>
           <p className="text-[13px] font-bold uppercase tracking-wider text-sky">Road trip · Tour ghép · Tour riêng</p>
           <h1 className="mt-3 font-display text-[38px] font-extrabold leading-[44px] lg:text-[52px] lg:leading-[58px]">Đi để sống, không để xem</h1>
           <p className="mt-3 text-[17px] leading-[27px]">Hành trình Mỹ, Canada và liên tuyến cho khách Việt. Đội ngũ người Việt tại California đi cùng anh chị từ lúc lên kế hoạch đến ngày về.</p>
@@ -100,7 +102,7 @@ export default function Home() {
 
       {/* Ảnh thật */}
       <Section>
-        <SectionHead title="Ảnh thật từ các đoàn" more={{ to: '/goc-chia-se#album', label: 'Album' }} />
+        <SectionHead title="Ảnh các đoàn Roadtrip Caravan" more={{ to: '/goc-chia-se#album', label: 'Album' }} />
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {ALBUMS.slice(0, 4).map((a, i) => (
             <Link key={a.title} to="/goc-chia-se#album" className={`group relative overflow-hidden rounded-lg ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>

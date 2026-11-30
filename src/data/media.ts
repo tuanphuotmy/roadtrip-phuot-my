@@ -20,41 +20,45 @@ export interface Illustration {
 export type Media = Photo | Illustration;
 
 const p = (file: string, alt: string, w: number, h: number, caption?: string): Photo => ({ kind: 'photo', file, alt, w, h, caption });
+// Mẫu chú thích ảnh thống nhất toàn site (đổi năm tại đây)
+export const CAPTION_YEAR = 2026;
+export const photoLabel = (place?: string) => place ? `Đoàn Roadtrip Caravan Phượt Mỹ_ ${place}_Năm ${CAPTION_YEAR}` : '';
+
 const i = (theme: IllusTheme, alt: string): Illustration => ({ kind: 'illus', theme, alt });
 
 export const MEDIA = {
-  caravanTuyet: p('caravan-tuyet', 'Đoàn caravan Phượt Mỹ dừng xe giữa rừng thông phủ tuyết', 1600, 900, 'Đoàn caravan Phượt Mỹ'),
-  doanYosemite: p('doan-yosemite', 'Đoàn khách Phượt Mỹ trong thung lũng Yosemite', 1600, 900, 'Đoàn caravan tại Yosemite'),
-  doanArizona: p('doan-arizona', 'Đoàn Fam Caravan 2026 trên vùng đất đỏ miền Tây nước Mỹ', 1600, 900, 'Đoàn Fam Caravan 2026'),
-  vachDaDo: p('vach-da-do', 'Hai khách Phượt Mỹ tạo dáng trên vách đá đỏ', 1600, 1067, 'Fam Caravan 2026'),
-  buaToiDoan: p('bua-toi-doan', 'Đoàn khách Phượt Mỹ nâng ly trong bữa ăn', 1600, 900, 'Bữa ăn của đoàn'),
-  doanVancouver: p('doan-vancouver', 'Đoàn khách bên các cột totem ở Vancouver, Canada', 1280, 960, 'Đoàn Canada tại Vancouver'),
-  doanAlberta: p('doan-alberta', 'Đoàn caravan Mỹ – Canada bên biển chào mừng Alberta', 1600, 1200, 'Đoàn caravan Mỹ – Canada, tháng 9'),
-  capDoiAlberta: p('cap-doi-alberta', 'Cặp đôi khách Phượt Mỹ vui mừng trước biển Welcome to Alberta', 1200, 1600, 'Caravan Mỹ – Canada'),
-  hoaAnhDaoDC: p('hoa-anh-dao-dc', 'Hai khách Phượt Mỹ dưới hàng hoa anh đào bên sông Potomac, Washington DC', 1200, 1600, 'Đoàn Đông Tây, mùa hoa anh đào'),
-  lasVegas: p('las-vegas', 'Khách Phượt Mỹ trước biển Welcome to Fabulous Las Vegas', 1200, 1600, 'Đoàn Bờ Tây di sản'),
+  caravanTuyet: p('caravan-tuyet', 'Đoàn caravan Phượt Mỹ dừng xe giữa rừng thông phủ tuyết', 1600, 900, 'Hành trình mùa đông'),
+  doanYosemite: p('doan-yosemite', 'Đoàn khách Phượt Mỹ trong thung lũng Yosemite', 1600, 900, 'Yosemite, California'),
+  doanArizona: p('doan-arizona', 'Đoàn Fam Caravan 2026 trên vùng đất đỏ miền Tây nước Mỹ', 1600, 900, 'Arizona'),
+  vachDaDo: p('vach-da-do', 'Hai khách Phượt Mỹ tạo dáng trên vách đá đỏ', 1600, 1067, 'Arizona'),
+  buaToiDoan: p('bua-toi-doan', 'Đoàn khách Phượt Mỹ nâng ly trong bữa ăn', 1600, 900, 'Bữa tối của đoàn'),
+  doanVancouver: p('doan-vancouver', 'Đoàn khách bên các cột totem ở Vancouver, Canada', 1280, 960, 'Vancouver, Canada'),
+  doanAlberta: p('doan-alberta', 'Đoàn caravan Mỹ – Canada bên biển chào mừng Alberta', 1600, 1200, 'Alberta, Canada'),
+  capDoiAlberta: p('cap-doi-alberta', 'Cặp đôi khách Phượt Mỹ vui mừng trước biển Welcome to Alberta', 1200, 1600, 'Alberta, Canada'),
+  hoaAnhDaoDC: p('hoa-anh-dao-dc', 'Hai khách Phượt Mỹ dưới hàng hoa anh đào bên sông Potomac, Washington DC', 1200, 1600, 'Washington DC'),
+  lasVegas: p('las-vegas', 'Khách Phượt Mỹ trước biển Welcome to Fabulous Las Vegas', 1200, 1600, 'Las Vegas, Nevada'),
   route66: p('route-66', 'Dấu Route 66 khắc trên vỉa hè', 1600, 900, 'Route 66'),
   // Ảnh đoàn bổ sung (Drive ALL MEDIA, 11/2026)
-  heroUtah: p('hero-utah', 'Đoàn caravan Phượt Mỹ xếp hàng trước dàn xe và biển Welcome to Utah', 1600, 900, 'Đoàn caravan, cửa ngõ Utah'),
-  heroNapa: p('hero-napa', 'Đoàn khách Phượt Mỹ xếp hàng cạnh dàn xe SUV của đoàn caravan', 1600, 950, 'Đoàn caravan Noel 2023'),
+  heroUtah: p('hero-utah', 'Đoàn caravan Phượt Mỹ xếp hàng trước dàn xe và biển Welcome to Utah', 1600, 900, 'Cửa ngõ Utah'),
+  heroNapa: p('hero-napa', 'Đoàn khách Phượt Mỹ xếp hàng cạnh dàn xe SUV của đoàn caravan', 1600, 950, 'Hành trình California'),
   heroRedCanyon: p('doan-red-canyon', 'Đoàn khách ngồi trên thùng xe bán tải đỏ trước đường hầm đá đỏ Red Canyon, Utah', 1600, 930, 'Red Canyon, Utah'),
   heroGlenCanyon: p('doan-glen-canyon', 'Đoàn khách Phượt Mỹ trước trung tâm du khách Carl Hayden, đập Glen Canyon', 1600, 900, 'Đập Glen Canyon, Arizona'),
-  doanKhachSan: p('hero-khach-san', 'Đoàn khách Phượt Mỹ xếp hàng trước xe SUV ở sảnh khách sạn', 1125, 650, 'Ngày khởi hành caravan'),
-  doanUtahBang: p('doan-utah-bang', 'Đoàn caravan dưới biển chào mừng bang Utah lúc hoàng hôn', 1600, 900, 'Cửa ngõ bang Utah'),
+  doanKhachSan: p('hero-khach-san', 'Đoàn khách Phượt Mỹ xếp hàng trước xe SUV ở sảnh khách sạn', 1125, 650, 'Ngày khởi hành'),
+  doanUtahBang: p('doan-utah-bang', 'Đoàn caravan dưới biển chào mừng bang Utah lúc hoàng hôn', 1600, 900, 'Cửa ngõ Utah'),
   doanNapaBang: p('doan-napa-bang', 'Đoàn khách trước biển chào mừng thung lũng rượu vang Napa Valley', 1600, 900, 'Napa Valley, California'),
   doanBaoTangXe: p('doan-bao-tang-xe-reno', 'Đoàn khách tham quan một bảo tàng xe cổ trên hành trình', 1600, 900, 'Bảo tàng xe cổ'),
   doanMeta: p('doan-meta', 'Đoàn khách ngồi trước biển logo Meta ở trụ sở Meta, Thung lũng Silicon', 1600, 1124, 'Thung lũng Silicon'),
   doanSantaBarbara: p('doan-santa-barbara', 'Bốn khách Phượt Mỹ mặc áo đồng phục bên bánh lái tàu trên cầu tàu Santa Barbara', 1600, 900, 'Cầu tàu Santa Barbara'),
   doanSolvang: p('doan-solvang', 'Khách Phượt Mỹ ngồi quán ven đường ở làng Đan Mạch Solvang, cối xay gió phía sau', 1600, 900, 'Làng Solvang, California'),
-  doanRoute66: p('doan-route66-kingman', 'Nhóm khách khoanh tay dưới cổng Route 66 Kingman, Arizona', 1600, 901, 'Route 66, Kingman'),
+  doanRoute66: p('doan-route66-kingman', 'Nhóm khách khoanh tay dưới cổng Route 66 Kingman, Arizona', 1600, 901, 'Route 66, Kingman, Arizona'),
   doanAntelope: p('doan-antelope', 'Đoàn khách Phượt Mỹ trong hẻm núi Antelope Canyon, vách cát đỏ uốn lượn', 1200, 1600, 'Antelope Canyon, Arizona'),
-  xeZion: p('doan-xe-zion', 'Xe của đoàn nối hàng trên đường nhựa đỏ trong công viên quốc gia Zion', 1600, 901, 'Đường vào Zion, Utah'),
-  doanAlaskaTuyet: p('doan-alaska-tuyet', 'Đoàn khách vui đùa trên tuyết giữa rừng thông Alaska', 1600, 900, 'Caravan Alaska'),
+  xeZion: p('doan-xe-zion', 'Xe của đoàn nối hàng trên đường nhựa đỏ trong công viên quốc gia Zion', 1600, 901, 'Zion, Utah'),
+  doanAlaskaTuyet: p('doan-alaska-tuyet', 'Đoàn khách vui đùa trên tuyết giữa rừng thông Alaska', 1600, 900, 'Alaska'),
   doanAlaskaTurnagain: p('doan-alaska-turnagain', 'Đoàn khách vẫy tay bên vịnh Turnagain Arm, núi tuyết Alaska phía sau', 1600, 900, 'Turnagain Arm, Alaska'),
-  doanAlaskaSongBang: p('doan-alaska-song-bang', 'Đoàn khách trên tàu ngắm sông băng ở Alaska', 1600, 900, 'Du thuyền sông băng, Alaska'),
+  doanAlaskaSongBang: p('doan-alaska-song-bang', 'Đoàn khách trên tàu ngắm sông băng ở Alaska', 1600, 900, 'Sông băng Alaska'),
   doanAlaskaSealife: p('doan-alaska-sealife', 'Đoàn khách tại Alaska SeaLife Center, Seward', 1600, 900, 'Seward, Alaska'),
-  doanSeattle: p('doan-starbucks-seattle', 'Đoàn khách mùa thu trước tòa nhà trụ sở Starbucks, Seattle', 900, 1600, 'Seattle mùa thu'),
-  doanBoeing: p('doan-boeing', 'Đoàn khách trước Boeing Future of Flight, Everett', 1600, 1123, 'Boeing Future of Flight'),
+  doanSeattle: p('doan-starbucks-seattle', 'Đoàn khách mùa thu trước tòa nhà trụ sở Starbucks, Seattle', 900, 1600, 'Seattle, Washington'),
+  doanBoeing: p('doan-boeing', 'Đoàn khách trước Boeing Future of Flight, Everett', 1600, 1123, 'Boeing Future of Flight, Everett'),
   doanColumbia: p('doan-columbia-gorge', 'Nhóm khách giơ tay trên đài ngắm cảnh sông Columbia, bang Washington', 1600, 900, 'Sông Columbia, Washington'),
   doanOldFaithful: p('doan-old-faithful', 'Nhóm khách trước mạch nước phun Old Faithful, Yellowstone', 960, 1280, 'Old Faithful, Yellowstone'),
   doanPhaCanada: p('doan-pha-canada', 'Đoàn khách chụp ảnh dưới lá cờ Canada trên phà BC Ferries', 1600, 888, 'Phà BC Ferries, Canada'),
@@ -68,6 +72,11 @@ export const MEDIA = {
   monumentXe: p('monument-utah-xe', 'Xe bán tải dừng ở biển chào mừng Utah, các khối đá Monument Valley phía sau', 1600, 901, 'Cửa ngõ Monument Valley'),
   monumentValley: p('monument-valley-hoang-hon', 'Các khối đá đỏ Monument Valley lúc chạng vạng', 1600, 901, 'Monument Valley'),
   duongArizona: p('duong-arizona', 'Con đường thẳng tắp giữa các mesa đá đỏ miền Bắc Arizona', 1600, 901, 'Đường xuyên Arizona'),
+  // Ảnh hero do anh Tuấn gửi (11/2026)
+  heroBanner: p('hero-banner-phuot-my', 'Banner Phượt Mỹ: những đoàn caravan trên cung đường và thiên nhiên nước Mỹ', 1440, 720),
+  heroZion: p('hero-doan-zion', 'Đoàn caravan Phượt Mỹ ngồi trên dàn xe dán logo Phượt Mỹ giữa hẻm núi đá đỏ Zion', 1393, 929, 'Zion National Park, Utah'),
+  heroFlagstaff: p('hero-flagstaff-route66', 'Đoàn Phượt Mỹ ngồi quanh biểu tượng Route 66 kỷ niệm 100 năm trước ga Amtrak Flagstaff', 1440, 810, 'Route 66, Flagstaff, Arizona'),
+  heroXepHang: p('hero-doan-xep-hang-xe', 'Đoàn caravan Phượt Mỹ giơ tay chào bên hàng xe đỗ dọc phố', 1440, 810, 'Ngày lăn bánh của đoàn'),
   // Ảnh minh hoạ (vẽ) cho chỗ chưa có ảnh thật — thay bằng ảnh thật khi có
   illusGraduation: i('graduation', 'Ảnh minh hoạ: lễ tốt nghiệp tại Mỹ'),
   illusRiver: i('river', 'Ảnh minh hoạ: sông Mississippi'),
