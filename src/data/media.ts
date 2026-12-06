@@ -171,6 +171,12 @@ export const MEDIA = {
   akMatSongBang: p('ak-mat-song-bang', 'Mặt sông băng đổ xuống vịnh biển, núi tuyết phía sau, nhìn từ tàu', 1152, 865, 'Tàu ngắm sông băng, Alaska'),
   akTrucThangMatBang: p('ak-truc-thang-mat-bang', 'Trực thăng đậu trên mặt sông băng Knik giữa núi tuyết Alaska', 1152, 865, 'Trực thăng lên sông băng, Alaska'),
   akThungLungMuaThu: p('ak-thung-lung-mua-thu', 'Thung lũng rừng bạch dương vàng mùa thu Alaska nhìn từ trực thăng', 1152, 865),
+  akChoKeo: p('ak-cho-keo', 'Xe chó kéo husky chở khách trên đồi tuyết Alaska', 1200, 625),
+  akCucQuang: p('ak-cuc-quang', 'Bắc cực quang xanh tím trên rừng thông Fairbanks', 962, 542),
+  akCucQuangChoKeo: p('ak-cuc-quang-cho-keo', 'Bắc cực quang phủ kín bầu trời trên đàn chó kéo và xe trượt tuyết ở Fairbanks', 1415, 943),
+  akTauNgamSongBang: p('ak-tau-ngam-song-bang', 'Du thuyền ngắm sông băng chở đầy khách áp sát mặt băng xanh', 480, 320),
+  akHoXanhSongBang: p('ak-ho-xanh-song-bang', 'Người đi bộ trên sông băng bên hồ nước xanh ngọc giữa núi tuyết Alaska', 1600, 1067),
+  moraineLake: p('moraine-lake', 'Hồ Moraine xanh ngọc dưới Thung lũng Mười Đỉnh, Vườn quốc gia Banff', 800, 481),
   tuanPhung: p('tuan-phung', 'Tuấn Phùng – người sáng lập Phượt Mỹ, đeo micro dẫn đoàn, phía sau là dàn xe caravan và Monument Valley', 720, 720),
   // Ảnh minh hoạ (vẽ) cho chỗ chưa có ảnh thật — thay bằng ảnh thật khi có
   illusGraduation: i('graduation', 'Ảnh minh hoạ: lễ tốt nghiệp tại Mỹ'),
@@ -196,7 +202,7 @@ export const ALBUMS: Album[] = [
   { id: 'fam-2026', title: 'Fam Caravan 2026', note: 'Hai đoàn caravan tháng 1/2026: Little Saigon · Nevada · Arizona · Utah', cover: 'famDoanXeSaMac',
     photos: ['famDoanXeSaMac', 'famXePhuotMy', 'famAntelope', 'famDanXe', 'famBienUtah', 'famHorseshoeDoan', 'famCauGlen', 'famZion', 'famNhanXe', 'famXeDurango', 'famSongLungDa', 'famXeDoan', 'famHorseshoe', 'famPhuocLocTho', 'famValleyFire', 'famAntelope2', 'doanArizona', 'vachDaDo'] },
   { id: 'my-canada', title: 'Caravan Mỹ – Canada mùa thu', note: 'Seattle · Vancouver · Victoria · Kelowna · Rockies · Glacier · Yellowstone', cover: 'doanSeattle',
-    photos: ['doanSeattle', 'doanBoeing', 'doanPhaCanada', 'doanVictoria', 'doanKelowna', 'doanAlberta', 'capDoiAlberta', 'doanColumbia', 'doanOldFaithful', 'doanVancouver', 'buaPho', 'mycaCoMyCanada', 'mycaGlacier', 'mycaIcefield', 'mycaGastown', 'mycaBuaCom'] },
+    photos: ['doanSeattle', 'moraineLake', 'doanBoeing', 'doanPhaCanada', 'doanVictoria', 'doanKelowna', 'doanAlberta', 'capDoiAlberta', 'doanColumbia', 'doanOldFaithful', 'doanVancouver', 'buaPho', 'mycaCoMyCanada', 'mycaGlacier', 'mycaIcefield', 'mycaGastown', 'mycaBuaCom'] },
   { id: 'bo-tay', title: 'Bờ Tây di sản & Route 66', note: 'Las Vegas · Hoover Dam · Route 66 · Antelope · Horseshoe Bend · Bryce · Zion', cover: 'doanAntelope',
     photos: ['doanAntelope', 'doanRoute66', 'xeZion', 'lasVegas', 'route66', 'btdsSevenMagic', 'btdsDoanTuyet', 'btdsBuaToi', 'btdsRedCanyon', 'btdsRedCanyon2', 'btdsBryce', 'btdsBryce2', 'btdsMomDa', 'btdsHorseshoe', 'btdsDoanDu', 'btdsCarlHayden', 'btdsRoute66Kingman', 'btdsHoover'] },
   { id: 'california', title: 'Caravan California', note: 'San Francisco · Napa · Thung lũng Silicon · Yosemite · Los Angeles · San Diego', cover: 'doanYosemite',
@@ -208,7 +214,7 @@ export const ALBUMS: Album[] = [
   { id: 'utah-arizona', title: 'Utah – Arizona tự lái', note: 'Zion · Bryce · Horseshoe Bend · Valley of Fire · Monument Valley', cover: 'monumentValley',
     photos: ['monumentValley', 'monumentXe', 'archesVom', 'archesDelicate', 'duongArizona', 'utazDoanHang', 'utazDoanSaMac', 'utazBryce', 'utazHorseshoe', 'utazTrenXe', 'utazValleyFire', 'utazValleyFireBien', 'utazBienArizona', 'utazZionDanXe', 'utazZionDoan'] },
   { id: 'alaska', title: 'Caravan Alaska', note: 'Anchorage · Turnagain Arm · sông băng · Seward · Seattle', cover: 'akTurnagainArm',
-    photos: ['akTurnagainArm', 'akTrucThangSongBang', 'akTrucThangMatBang', 'doanAlaskaTurnagain', 'akMatSongBang', 'doanAlaskaSongBang', 'akDoanTuyet', 'doanAlaskaTuyet', 'doanAlaskaSealife', 'akThungLungMuaThu', 'akDuongMuaThu', 'doanSeattle', 'doanBoeing', 'buaCuaSeattle'] },
+    photos: ['akTurnagainArm', 'akTrucThangSongBang', 'akCucQuangChoKeo', 'akTrucThangMatBang', 'akChoKeo', 'doanAlaskaTurnagain', 'akTauNgamSongBang', 'akMatSongBang', 'akHoXanhSongBang', 'akCucQuang', 'doanAlaskaSongBang', 'akDoanTuyet', 'doanAlaskaTuyet', 'doanAlaskaSealife', 'akThungLungMuaThu', 'akDuongMuaThu', 'doanSeattle', 'doanBoeing', 'buaCuaSeattle'] },
 ];
 export const albumById = (id: AlbumId) => ALBUMS.find((a) => a.id === id)!;
 
