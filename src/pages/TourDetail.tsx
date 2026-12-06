@@ -17,7 +17,7 @@ export default function TourDetail() {
   const related = TOURS.filter((t) => t.slug !== tour.slug && isBookable(t) && t.countries.some((c) => tour.countries.includes(c))).slice(0, 3);
   const dests = (tour.destinations ?? []).map(destinationBySlug).filter(Boolean);
   const album = tour.album ? albumById(tour.album) : null;
-  const photos = album ? [...new Set([...(tour.gallery ?? []), ...album.photos])] : [];
+  const photos = album ? [...new Set([...album.photos, ...(tour.gallery ?? [])])] : [];
 
   return (
     <>
