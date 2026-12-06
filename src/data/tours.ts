@@ -55,7 +55,7 @@ export const TOURS: Tour[] = [
   {
     slug: 'phuot-my-autumn-us-canada',
     album: 'my-canada',
-    name: 'Xuyên biên giới Hoa Kỳ & Canada – hành trình mùa thu',
+    name: 'Tour Caravan Lái Xe Xuyên Biên Giới Hoa Kỳ & Canada – Hành Trình Đẹp Nhất Vào Mùa Hè & Mùa Thu',
     short: '14 ngày qua Seattle, Vancouver, Victoria, Banff, Glacier và Yellowstone.',
     duration: '14 ngày 13 đêm',
     route: ['Seattle', 'Leavenworth', 'Vancouver', 'Victoria', 'Kelowna', 'Banff', 'Glacier NP', 'Yellowstone'],
@@ -75,7 +75,7 @@ export const TOURS: Tour[] = [
     },
     departures: [{ date: 'Mùa thu 2027', note: 'Ngày cụ thể đang chốt – đăng ký để giữ chỗ sớm' }],
     image: 'doanAlberta',
-    gallery: ['doanAlberta', 'capDoiAlberta', 'doanVancouver'],
+    gallery: ['doanAlberta', 'capDoiAlberta', 'doanVancouver', 'glacierGoingToTheSun', 'yellowstoneGrandPrismatic'],
     featured: true,
     overview:
       'Trong 14 ngày, đoàn đi qua hai quốc gia Bắc Mỹ: từ Seattle bên bờ Thái Bình Dương, làng Bavaria Leavenworth giữa dãy Cascade, nhà máy Boeing Everett, vượt biên giới ở Peace Arch sang Vancouver, đi phà ra đảo Victoria, qua thung lũng rượu vang Okanagan, lên dãy Rockies với Banff, Lake Louise và sông băng Columbia, rồi quay về Mỹ qua Glacier National Park, vùng đất người Blackfeet và kết thúc ở Yellowstone.',
@@ -86,8 +86,8 @@ export const TOURS: Tour[] = [
       { name: 'Victoria', text: 'Thủ phủ British Columbia, khách sạn Empress, vườn Butchart.', image: 'doanVictoria' },
       { name: 'Kelowna – Okanagan', text: 'Thung lũng rượu vang bên hồ Okanagan.', image: 'doanKelowna' },
       { name: 'Banff & Rockies', text: 'Lake Louise, Moraine Lake, Icefields Parkway.', image: 'doanAlberta' },
-      { name: 'Glacier National Park', text: 'Cung đường Going-to-the-Sun giữa núi băng Montana.', image: 'illusGlacier' },
-      { name: 'Yellowstone', text: 'Mạch nước phun Old Faithful, hồ Grand Prismatic.', image: 'doanOldFaithful' },
+      { name: 'Glacier National Park', text: 'Cung đường Going-to-the-Sun giữa núi băng Montana.', image: 'glacierGoingToTheSun' },
+      { name: 'Yellowstone', text: 'Mạch nước phun Old Faithful, hồ Grand Prismatic.', image: 'yellowstoneGrandPrismatic' },
     ],
     highlights: [
       { title: 'Hai quốc gia một hành trình', text: 'Mỹ và Canada, qua nhiều bang và tỉnh bang.' },
@@ -225,7 +225,7 @@ export const TOURS: Tour[] = [
   {
     slug: 'dong-tay-hoa-ky',
     album: 'dong-tay',
-    name: 'Đông Tây Hoa Kỳ',
+    name: 'Tour Du Lịch Mỹ Truyền Thống Đông Tây Hoa Kỳ Phổ Thông',
     short: '10 ngày hai bờ nước Mỹ: New York, Philadelphia, Washington DC, Las Vegas, San Diego, Tijuana (Mexico), Little Saigon, Hollywood.',
     duration: '10 ngày 9 đêm',
     route: ['New York', 'Philadelphia', 'Washington DC', 'Las Vegas', 'Seven Magic Mountains', 'San Diego', 'Tijuana', 'Little Saigon', 'Hollywood', 'Santa Monica'],
@@ -239,7 +239,7 @@ export const TOURS: Tour[] = [
     price: { text: 'Từ 89,9 triệu', note: 'Hai lựa chọn tiêu chuẩn 3★ và 4★. Mùa khởi hành tháng 3 – 10. Tuỳ chọn Tijuana (Mexico) phụ thu $150/người.' },
     departures: [{ date: 'Tháng 3 – 10/2027', note: '2–3 đoàn mỗi tháng, cao điểm tháng 5 – 8' }],
     image: 'dtLincoln',
-    gallery: ['dtLincoln', 'dtTuDo', 'dtLasVegas', 'dtHollywood'],
+    gallery: ['dtLincoln', 'dtTuDo', 'dtLasVegas', 'tjChuTijuana', 'dtHollywood'],
     featured: true,
     overview:
       'Sản phẩm chủ lực của Phượt Mỹ cho người lần đầu đi Mỹ: 10 ngày đi cả hai bờ nước Mỹ, bay qua Đài Bắc. Bờ Đông với New York, Philadelphia và thủ đô Washington DC; bay đêm sang bờ Tây để ngắm Red Rock Canyon và Las Vegas, lái qua sa mạc Mojave về San Diego, tuỳ chọn ghé Tijuana phía Mexico, thăm Little Saigon – Phước Lộc Thọ rồi kết thúc ở Hollywood và biển Santa Monica. Lịch khởi hành cố định, có trưởng đoàn đi cùng.',
@@ -250,6 +250,7 @@ export const TOURS: Tour[] = [
       { name: 'Las Vegas', text: 'Thành phố ánh đèn giữa sa mạc Nevada, Red Rock Canyon và khu outlet.', image: 'dtLasVegas' },
       { name: 'Seven Magic Mountains', text: 'Bảy cột đá sơn màu rực rỡ giữa sa mạc, trên đường rời Las Vegas.', image: 'btdsSevenMagic' },
       { name: 'San Diego', text: 'Tàu sân bay USS Midway, Old Town và bến cảng.', image: 'calMidway' },
+      { name: 'Tijuana – Mexico (tuỳ chọn)', text: 'Qua cửa khẩu San Ysidro, chụp ảnh chữ TIJUANA và hàng rào biên giới ra biển, dạo Avenida Revolución, ăn taco nghe mariachi.', image: 'tjChuTijuana' },
       { name: 'Little Saigon', text: 'Phước Lộc Thọ – trung tâm cộng đồng người Việt ở Quận Cam.', image: 'famPhuocLocTho' },
       { name: 'Hollywood', text: 'Đại lộ Danh vọng và nhà hát TCL Chinese.', image: 'dtHollywood' },
     ],
