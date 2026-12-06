@@ -39,8 +39,8 @@ export function Media({ k, className = '', sizes = '(max-width: 768px) 100vw, 50
         className="h-full w-full object-cover"
         style={position ? { objectPosition: position } : undefined}
       />
-      {showCaption && m.caption && (
-        <figcaption className="absolute left-2 bottom-2 rounded bg-navy/80 px-2 py-0.5 text-xs text-cream">{photoLabel(m.caption)}</figcaption>
+      {showCaption && photoLabel(m) && (
+        <figcaption className="absolute left-2 bottom-2 rounded bg-navy/80 px-2 py-0.5 text-xs text-cream">{photoLabel(m)}</figcaption>
       )}
     </figure>
   );

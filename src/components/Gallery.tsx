@@ -39,7 +39,7 @@ export function Gallery({ photos }: { photos: MediaKey[] }) {
           onTouchStart={(e) => { startX = e.touches[0].clientX; }}
           onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); }}>
           <div className="flex items-center justify-between px-2 text-cream">
-            <span className="px-2 text-sm">{open + 1}/{photos.length} · {photoLabel(cur.caption)}</span>
+            <span className="px-2 text-sm">{open + 1}/{photos.length} · {photoLabel(cur)}</span>
             <button type="button" onClick={() => setOpen(null)} aria-label="Đóng" className="flex h-12 w-12 items-center justify-center"><Icon name="close" size={26} /></button>
           </div>
           <div className="relative flex min-h-0 flex-1 items-center justify-center">

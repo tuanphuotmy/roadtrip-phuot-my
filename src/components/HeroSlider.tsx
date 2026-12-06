@@ -22,7 +22,7 @@ export function HeroSlider({ slides, className = '', onIndex }: { slides: readon
 
   const cap = (k: MediaKey) => {
     const m = MEDIA[k];
-    return m.kind === 'photo' ? photoLabel(m.caption) : '';
+    return m.kind === 'photo' ? photoLabel(m) : '';
   };
 
   return (

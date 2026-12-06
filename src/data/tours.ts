@@ -55,7 +55,7 @@ export const TOURS: Tour[] = [
   {
     slug: 'caravan-alaska-12-ngay',
     album: 'alaska',
-    name: 'Tour Caravan Alaska 12 Ngày – Sông Băng, Denali & Săn Cực Quang',
+    name: 'Tour Caravan Alaska Sông Băng, Denali & Săn Cực Quang',
     short: '12 ngày Anchorage, Seward, Denali, Fairbanks và Seattle: tàu sông băng, cưỡi chó kéo hoặc trực thăng lên sông băng, săn cực quang, nhà máy Boeing.',
     duration: '12 ngày 11 đêm',
     route: ['Seattle', 'Anchorage', 'Seward', 'Denali', 'Fairbanks', 'Anchorage', 'Seattle', 'Everett'],
@@ -64,7 +64,7 @@ export const TOURS: Tour[] = [
     types: ['ghep-doan-tu-viet-nam', 'theo-mua'],
     needs: ['cap-doi-nhom-ban', 'huu-tri-an-nhan', 'gia-dinh-nhieu-the-he'],
     countries: ['my'],
-    seasons: ['mua-he', 'mua-thu'],
+    seasons: ['mua-xuan', 'mua-he', 'mua-thu'],
     style: 'Caravan tự lái',
     price: {
       text: 'Từ 119 triệu',
@@ -74,7 +74,10 @@ export const TOURS: Tour[] = [
         { label: 'Đăng ký lần đầu', amount: '139.900.000 đ' },
       ],
     },
-    departures: [{ date: 'Tháng 6 – 10/2027', note: 'Ngày cụ thể đang chốt – đăng ký sớm để giữ chỗ' }],
+    departures: [
+      { date: 'Tháng 5 – 9/2027', note: 'Ngày cụ thể đang chốt – đăng ký sớm để giữ chỗ' },
+      { date: 'Từ cuối tháng 8/2027', note: 'Cực quang chỉ có ở chuyến từ cuối tháng 8' },
+    ],
     image: 'akTurnagainArm',
     gallery: ['akTurnagainArm', 'akCucQuangChoKeo', 'akTauNgamSongBang', 'akChoKeo', 'akHoXanhSongBang'],
     overview:
@@ -90,7 +93,7 @@ export const TOURS: Tour[] = [
       { name: 'Nhà máy Boeing Everett', text: 'Xem dây chuyền lắp ráp máy bay trong toà nhà lớn nhất thế giới.', image: 'doanBoeing' },
     ],
     highlights: [
-      { title: 'Hai đêm săn cực quang', text: 'Ở Fairbanks, một trong những nơi ngắm bắc cực quang tốt nhất thế giới.' },
+      { title: 'Hai đêm săn cực quang', text: 'Ở Fairbanks, một trong những nơi ngắm bắc cực quang tốt nhất thế giới. Cực quang chỉ có ở chuyến từ cuối tháng 8.' },
       { title: 'Sông băng ba cách', text: 'Đi tàu ngắm sông băng, cưỡi chó kéo hoặc trực thăng đáp lên mặt băng.' },
       { title: 'Vườn quốc gia Denali', text: 'Đỉnh núi cao nhất Bắc Mỹ và động vật hoang dã.' },
       { title: 'Tự cầm lái giữa Alaska', text: 'Seward Highway, Parks Highway – những cung đường hoang sơ bậc nhất nước Mỹ.' },
@@ -111,9 +114,9 @@ export const TOURS: Tour[] = [
       { day: 11, title: 'Seattle – Đài Bắc', items: ['Ra sân bay Seattle, bay về Đài Bắc', 'Qua đường đổi ngày quốc tế nên mất một ngày lịch'] },
       { day: 12, title: 'Đài Bắc – Hà Nội / TP.HCM', items: ['Nối chuyến về Hà Nội hoặc TP.HCM, kết thúc hành trình'] },
     ],
-    itineraryNote: 'Lịch trình dự kiến. Tour chó kéo hoặc trực thăng ngày 4 tuỳ thời tiết; khả năng thấy cực quang phụ thuộc trời quang và hoạt động mặt trời.',
+    itineraryNote: 'Lịch trình dự kiến. Tour chó kéo hoặc trực thăng ngày 4 tuỳ thời tiết. Cực quang chỉ có ở chuyến từ cuối tháng 8, và còn phụ thuộc trời quang, hoạt động mặt trời.',
     tips: [
-      { title: 'Thời điểm', text: 'Tháng 6–7 ngày rất dài, trời gần như sáng suốt đêm nên không thấy cực quang; từ cuối tháng 8 đêm đủ tối để săn cực quang. Chọn chuyến theo điều bạn muốn xem nhất.' },
+      { title: 'Thời điểm', text: 'Tour khởi hành tháng 5–9. Cực quang chỉ có ở chuyến từ cuối tháng 8, khi đêm đủ tối; tháng 5–7 trời gần như sáng suốt đêm nên không thấy cực quang, bù lại ngày dài để khám phá.' },
       { title: 'Quần áo', text: 'Mang áo khoác giữ nhiệt, áo len, găng tay, mũ len, giày chống nước. Đêm săn cực quang có thể xuống dưới 0°C.' },
       { title: 'Giấy tờ', text: 'Cần visa Mỹ B1/B2 còn hạn và hộ chiếu còn hạn ít nhất 6 tháng.' },
       { title: 'Lái xe', text: 'Đường Alaska dài và vắng, có thể gặp nai sừng tấm trên đường: đi theo đoàn, đổ xăng trước mỗi chặng dài.' },
@@ -507,7 +510,7 @@ export const TOURS: Tour[] = [
   {
     slug: 'self-drive-national-parks',
     album: 'utah-arizona',
-    name: 'Tự lái công viên quốc gia',
+    name: 'Tour Caravan Roadtrip Tự Lái Khám Phá Miền Tây & Các Công Viên Quốc Gia Hoa Kỳ',
     short: '8 ngày tự lái từ Phoenix: Rừng Hoá Thạch, Monument Valley, Four Corners, Page, Antelope Canyon, Horseshoe Bend, Valley of Fire và Las Vegas.',
     duration: '8 ngày tại Mỹ · 10 ngày từ Việt Nam',
     route: ['Phoenix', 'Goldfield', 'Flagstaff', 'Petrified Forest', 'Monument Valley', 'Four Corners', 'Page', 'Antelope Canyon', 'Horseshoe Bend', 'Valley of Fire', 'Las Vegas'],
@@ -517,7 +520,7 @@ export const TOURS: Tour[] = [
     countries: ['my'],
     seasons: ['mua-xuan', 'mua-he', 'mua-thu', 'mua-dong'],
     style: 'Tự lái',
-    price: { text: 'Từ 79,9 triệu', note: 'Giá cho 1 khách. Liên hệ để nhận chi tiết dịch vụ bao gồm theo ngày khởi hành.' },
+    price: { text: 'Từ 79,9 triệu', note: 'Giá cho 1 khách, gồm vé máy bay, xe, homestay, vé tham quan, bữa sáng và bữa tối, bảo hiểm du lịch.' },
     departures: [{ date: 'Tháng 2 – 12/2027', note: 'Đang mở bán – liên hệ để chọn ngày khởi hành' }],
     image: 'sdMonumentDuong',
     gallery: ['sdMonumentDuong', 'sdBanTaiBienUtah', 'famAntelope', 'utazHorseshoe', 'utazValleyFire'],
@@ -552,6 +555,8 @@ export const TOURS: Tour[] = [
       { day: 10, title: 'Đài Bắc – Việt Nam', items: ['Nối chuyến về Việt Nam, kết thúc hành trình'] },
     ],
     itineraryNote: 'Lịch trình dự kiến, có thể điều chỉnh theo thời tiết và giờ vào cổng Antelope Canyon.',
+    included: ['Vé máy bay', 'Xe tự lái', 'Homestay', 'Vé tham quan', 'Bữa sáng và bữa tối nấu tại homestay hoặc ăn nhà hàng', 'Bảo hiểm du lịch'],
+    excluded: ['Bữa trưa (tự túc)', 'Bảo hiểm xe'],
     destinations: ['monument-valley', 'antelope-canyon', 'route-66', 'las-vegas'],
   },
   {

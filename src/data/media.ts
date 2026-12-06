@@ -8,7 +8,8 @@ export interface Photo {
   kind: 'photo';
   file: string; // tên file không đuôi trong public/media
   alt: string;
-  caption?: string;
+  caption?: string; // ảnh đoàn: tên địa điểm → mẫu 'Đoàn Roadtrip Caravan…'
+  label?: string; // ảnh thiên nhiên (không phải ảnh đoàn): chú thích đầy đủ
   w: number;
   h: number;
 }
@@ -22,7 +23,9 @@ export type Media = Photo | Illustration;
 const p = (file: string, alt: string, w: number, h: number, caption?: string): Photo => ({ kind: 'photo', file, alt, w, h, caption });
 // Mẫu chú thích ảnh thống nhất toàn site (đổi năm tại đây)
 export const CAPTION_YEAR = 2026;
-export const photoLabel = (place?: string) => place ? `Đoàn Roadtrip Caravan Phượt Mỹ_ ${place}_Năm ${CAPTION_YEAR}` : '';
+export const photoLabel = (m: Photo) => m.label ?? (m.caption ? `Đoàn Roadtrip Caravan Phượt Mỹ_ ${m.caption}_Năm ${CAPTION_YEAR}` : '');
+// Ảnh thiên nhiên / tour trải nghiệm (không phải ảnh đoàn mình chụp)
+const n = (file: string, alt: string, w: number, h: number, what: string, where = 'Nước Mỹ'): Photo => ({ kind: 'photo', file, alt, w, h, label: `Khám Phá Thiên Nhiên ${where}_ ${what}` });
 
 const i = (theme: IllusTheme, alt: string): Illustration => ({ kind: 'illus', theme, alt });
 
@@ -171,18 +174,18 @@ export const MEDIA = {
   akMatSongBang: p('ak-mat-song-bang', 'Mặt sông băng đổ xuống vịnh biển, núi tuyết phía sau, nhìn từ tàu', 1152, 865, 'Tàu ngắm sông băng, Alaska'),
   akTrucThangMatBang: p('ak-truc-thang-mat-bang', 'Trực thăng đậu trên mặt sông băng Knik giữa núi tuyết Alaska', 1152, 865, 'Trực thăng lên sông băng, Alaska'),
   akThungLungMuaThu: p('ak-thung-lung-mua-thu', 'Thung lũng rừng bạch dương vàng mùa thu Alaska nhìn từ trực thăng', 1152, 865),
-  akChoKeo: p('ak-cho-keo', 'Xe chó kéo husky chở khách trên đồi tuyết Alaska', 1200, 625),
-  akCucQuang: p('ak-cuc-quang', 'Bắc cực quang xanh tím trên rừng thông Fairbanks', 962, 542),
-  akCucQuangChoKeo: p('ak-cuc-quang-cho-keo', 'Bắc cực quang phủ kín bầu trời trên đàn chó kéo và xe trượt tuyết ở Fairbanks', 1415, 943),
-  akTauNgamSongBang: p('ak-tau-ngam-song-bang', 'Du thuyền ngắm sông băng chở đầy khách áp sát mặt băng xanh', 480, 320),
-  akHoXanhSongBang: p('ak-ho-xanh-song-bang', 'Người đi bộ trên sông băng bên hồ nước xanh ngọc giữa núi tuyết Alaska', 1600, 1067),
-  akAnchorage: p('ak-anchorage', 'Thành phố Anchorage lên đèn bên vịnh biển, dãy núi tuyết Chugach phía sau', 678, 452),
+  akChoKeo: n('ak-cho-keo', 'Xe chó kéo husky chở khách trên đồi tuyết Alaska', 1200, 625, 'Tour Cưỡi Tuyết Bằng Xe Chó Kéo, Alaska'),
+  akCucQuang: n('ak-cuc-quang', 'Bắc cực quang xanh tím trên rừng thông Fairbanks', 962, 542, 'Tour Săn Bắc Cực Quang, Fairbanks, Alaska'),
+  akCucQuangChoKeo: n('ak-cuc-quang-cho-keo', 'Bắc cực quang phủ kín bầu trời trên đàn chó kéo và xe trượt tuyết ở Fairbanks', 1415, 943, 'Tour Săn Bắc Cực Quang & Xe Chó Kéo, Fairbanks, Alaska'),
+  akTauNgamSongBang: n('ak-tau-ngam-song-bang', 'Du thuyền ngắm sông băng chở đầy khách áp sát mặt băng xanh', 480, 320, 'Tour Đi Tàu Sông Băng, Alaska'),
+  akHoXanhSongBang: n('ak-ho-xanh-song-bang', 'Người đi bộ trên sông băng bên hồ nước xanh ngọc giữa núi tuyết Alaska', 1600, 1067, 'Tour Đi Bộ Trên Sông Băng, Alaska'),
+  akAnchorage: n('ak-anchorage', 'Thành phố Anchorage lên đèn bên vịnh biển, dãy núi tuyết Chugach phía sau', 678, 452, 'Thành Phố Anchorage & Dãy Núi Chugach, Alaska'),
   sdMonumentDuong: p('sd-monument-duong', 'Đường 163 dẫn vào Monument Valley lúc bình minh, biển báo Monument Valley 4 dặm phía trước', 1600, 901),
   sdDuongAgathla: p('sd-duong-agathla', 'Đường thẳng tắp giữa đồng cỏ vàng hướng về đỉnh núi đá Agathla gần Kayenta, Arizona', 1600, 900),
   sdMonumentBinhMinh: p('sd-monument-binh-minh', 'Toàn cảnh các khối đá Monument Valley trong ánh sáng sớm', 1600, 900),
   sdBanTaiBienUtah: p('sd-ban-tai-bien-utah', 'Tuấn Phùng dang tay trên xe bán tải trước biển Welcome to Utah, Monument Valley phía sau', 1600, 901),
   sdGoldfield: p('sd-goldfield', 'Phố gỗ miền Tây ở thị trấn ma Goldfield dưới chân dãy núi Superstition, Arizona', 1600, 1067),
-  moraineLake: p('moraine-lake', 'Hồ Moraine xanh ngọc dưới Thung lũng Mười Đỉnh, Vườn quốc gia Banff', 800, 481),
+  moraineLake: n('moraine-lake', 'Hồ Moraine xanh ngọc dưới Thung lũng Mười Đỉnh, Vườn quốc gia Banff', 800, 481, 'Hồ Moraine, Vườn Quốc Gia Banff', 'Canada'),
   tuanPhung: p('tuan-phung', 'Tuấn Phùng – người sáng lập Phượt Mỹ, đeo micro dẫn đoàn, phía sau là dàn xe caravan và Monument Valley', 720, 720),
   // Ảnh minh hoạ (vẽ) cho chỗ chưa có ảnh thật — thay bằng ảnh thật khi có
   illusGraduation: i('graduation', 'Ảnh minh hoạ: lễ tốt nghiệp tại Mỹ'),
