@@ -145,6 +145,7 @@ export const MEDIA = {
   mycaIcefield: p('myca-icefield', 'Khách bên xe bánh khổng lồ Ice Explorer trên sông băng Columbia Icefield', 1280, 960, 'Columbia Icefield, Alberta'),
   mycaGastown: p('myca-gastown', 'Nhóm khách chụp ảnh tự sướng bên đồng hồ hơi nước Gastown, Vancouver', 1276, 956, 'Gastown, Vancouver'),
   mycaBuaCom: p('myca-bua-com', 'Đoàn khách nâng bát bên mâm cơm nhà trong hành trình Mỹ – Canada', 1600, 1200, 'Bữa cơm nhà của đoàn'),
+  tuanPhung: p('tuan-phung', 'Tuấn Phùng – người sáng lập Phượt Mỹ, đeo micro dẫn đoàn, phía sau là dàn xe caravan và Monument Valley', 720, 720),
   // Ảnh minh hoạ (vẽ) cho chỗ chưa có ảnh thật — thay bằng ảnh thật khi có
   illusGraduation: i('graduation', 'Ảnh minh hoạ: lễ tốt nghiệp tại Mỹ'),
   illusRiver: i('river', 'Ảnh minh hoạ: sông Mississippi'),
