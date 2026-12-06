@@ -152,6 +152,8 @@ export const MEDIA = {
   calDanXeTuyet: p('cal-dan-xe-tuyet', 'Đoàn khách bên dàn xe SUV xếp hàng ngang giữa rừng thông phủ tuyết', 1600, 900, 'Hành trình Caravan California'),
   calYosemiteTunnel: p('cal-yosemite-tunnel', 'Đoàn khách tại Tunnel View, phía sau là vách El Capitan, Half Dome và thác Bridalveil', 1600, 900, 'Tunnel View, Yosemite'),
   sequoiaTunnelLog: p('sequoia-tunnel-log', 'Xe mui trần chạy qua đường hầm Tunnel Log xuyên thân cây sequoia đổ', 1500, 1000),
+  route395AlabamaHills: p('route395-alabama-hills', 'Xe SUV chạy giữa các khối đá Alabama Hills trên cung đường 395, dãy Sierra Nevada rực đỏ lúc bình minh', 1200, 960),
+  bigSurHighway1: p('big-sur-highway1', 'Cung đường Highway 1 uốn lượn trên vách đá ven biển Big Sur', 1500, 1000),
   tuanPhung: p('tuan-phung', 'Tuấn Phùng – người sáng lập Phượt Mỹ, đeo micro dẫn đoàn, phía sau là dàn xe caravan và Monument Valley', 720, 720),
   // Ảnh minh hoạ (vẽ) cho chỗ chưa có ảnh thật — thay bằng ảnh thật khi có
   illusGraduation: i('graduation', 'Ảnh minh hoạ: lễ tốt nghiệp tại Mỹ'),

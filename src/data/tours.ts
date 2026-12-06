@@ -156,7 +156,7 @@ export const TOURS: Tour[] = [
     price: { text: 'Từ 89,9 triệu', note: 'Giá tham khảo; báo giá chi tiết theo gói dịch vụ và số xe.' },
     departures: [{ date: 'Tháng 3 – 12/2027', note: 'Liên hệ để chọn ngày khởi hành' }],
     image: 'doanYosemite',
-    gallery: ['doanYosemite', 'sequoiaTunnelLog', 'calSequoiaSherman', 'calLakeTahoe', 'caravanTuyet', 'buaToiDoan'],
+    gallery: ['doanYosemite', 'sequoiaTunnelLog', 'calSequoiaSherman', 'calLakeTahoe', 'bigSurHighway1', 'route395AlabamaHills', 'caravanTuyet', 'buaToiDoan'],
     featured: true,
     overview:
       'Hành trình caravan 10 ngày qua cung đường biển Thái Bình Dương và vùng núi rừng Nam Bắc California: San Francisco, thung lũng rượu Napa, hồ Lake Tahoe, bảo tàng xe cổ ở Reno, cung đường 395, Thung Lũng Chết, rừng cây khổng lồ Sequoia, Yosemite, Big Sur và Silicon Valley.',
@@ -164,10 +164,10 @@ export const TOURS: Tour[] = [
       { name: 'Napa Valley', text: 'Trang trại nho và hầm rượu, ngày lái xe đầu tiên.', image: 'doanNapaBang' },
       { name: 'Lake Tahoe', text: 'Hồ núi xanh giữa rừng thông dãy Sierra Nevada.', image: 'calLakeTahoe' },
       { name: 'Bảo tàng xe cổ', text: 'Một trong những bộ sưu tập xe cổ lớn nhất, ở Reno.', image: 'doanBaoTangXe' },
-      { name: 'Death Valley', text: 'Badwater Basin (-86 m), Zabriskie Point, Artist\'s Palette.', image: 'illusDesert' },
+      { name: 'Death Valley', text: 'Badwater Basin (-86 m), Zabriskie Point, Artist\'s Palette; đường đến đi qua Alabama Hills trên cung 395.', image: 'route395AlabamaHills' },
       { name: 'Sequoia', text: 'Rừng cây cổ thụ khổng lồ, cây General Sherman.', image: 'calSequoiaSherman' },
       { name: 'Yosemite', text: 'Thác nước, vách đá El Capitan và Half Dome.', image: 'doanYosemite' },
-      { name: 'Big Sur', text: 'Cung đường biển Highway 1 và cầu Bixby.', image: 'illusCoast' },
+      { name: 'Big Sur', text: 'Cung đường biển Highway 1 và cầu Bixby.', image: 'bigSurHighway1' },
       { name: 'Silicon Valley', text: 'Ghé trụ sở Google, Meta, Apple Park.', image: 'doanMeta' },
     ],
     highlights: [
