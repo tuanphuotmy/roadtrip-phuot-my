@@ -162,6 +162,12 @@ export const MEDIA = {
   tjTaco: p('tj-taco', 'Bàn taco bò, nachos, sốt salsa và chanh của bữa trưa Mexico', 1600, 1573, 'Ẩm thực Tijuana, Mexico'),
   yellowstoneGrandPrismatic: p('yellowstone-grand-prismatic', 'Hồ nước nóng Grand Prismatic nhiều màu bốc hơi giữa rừng thông Yellowstone', 1600, 1067),
   glacierGoingToTheSun: p('glacier-going-to-the-sun', 'Dòng xe trên cung đường Going-to-the-Sun men vách núi ở Glacier National Park', 480, 640),
+  akTrucThangSongBang: p('ak-truc-thang-song-bang', 'Đoàn khách trên sông băng Alaska, trực thăng đậu phía sau giữa núi tuyết', 1600, 900, 'Sông băng Alaska'),
+  akDoanTuyet: p('ak-doan-tuyet', 'Đoàn khách nhảy cao giữa rừng thông phủ tuyết Alaska', 1600, 900, 'Alaska'),
+  akThuyPhiCo: p('ak-thuy-phi-co', 'Khách đứng trên phao thuỷ phi cơ đỏ bên hồ ở Anchorage', 1600, 900, 'Anchorage, Alaska'),
+  akTurnagainArm: p('ak-turnagain-arm', 'Đoàn khách vẫy tay bên vịnh Turnagain Arm, núi tuyết Chugach phía sau', 1600, 900, 'Turnagain Arm, Alaska'),
+  akTauSongBang: p('ak-tau-song-bang', 'Trưởng đoàn trên tàu ngắm mặt sông băng đổ xuống vịnh', 1600, 900, 'Tàu ngắm sông băng, Alaska'),
+  akDuongMuaThu: p('ak-duong-mua-thu', 'Cung đường Seward Highway giữa rừng bạch dương vàng mùa thu', 1600, 792),
   tuanPhung: p('tuan-phung', 'Tuấn Phùng – người sáng lập Phượt Mỹ, đeo micro dẫn đoàn, phía sau là dàn xe caravan và Monument Valley', 720, 720),
   // Ảnh minh hoạ (vẽ) cho chỗ chưa có ảnh thật — thay bằng ảnh thật khi có
   illusGraduation: i('graduation', 'Ảnh minh hoạ: lễ tốt nghiệp tại Mỹ'),
@@ -198,8 +204,8 @@ export const ALBUMS: Album[] = [
     photos: ['heroUtah', 'heroNapa', 'doanUtahBang', 'heroRedCanyon', 'heroGlenCanyon', 'doanNapaBang', 'doanMeta', 'doanBaoTangXe', 'doanSantaBarbara', 'doanSolvang', 'doanKhachSan'] },
   { id: 'utah-arizona', title: 'Utah – Arizona tự lái', note: 'Zion · Bryce · Horseshoe Bend · Valley of Fire · Monument Valley', cover: 'monumentValley',
     photos: ['monumentValley', 'monumentXe', 'archesVom', 'archesDelicate', 'duongArizona', 'utazDoanHang', 'utazDoanSaMac', 'utazBryce', 'utazHorseshoe', 'utazTrenXe', 'utazValleyFire', 'utazValleyFireBien', 'utazBienArizona', 'utazZionDanXe', 'utazZionDoan'] },
-  { id: 'alaska', title: 'Caravan Alaska mùa hè', note: 'Anchorage · Turnagain Arm · sông băng · Seward', cover: 'doanAlaskaTurnagain',
-    photos: ['doanAlaskaTurnagain', 'doanAlaskaSongBang', 'doanAlaskaTuyet', 'doanAlaskaSealife', 'buaCuaSeattle'] },
+  { id: 'alaska', title: 'Caravan Alaska', note: 'Anchorage · Turnagain Arm · sông băng · Seward · Seattle', cover: 'akTrucThangSongBang',
+    photos: ['akTrucThangSongBang', 'doanAlaskaTurnagain', 'akTurnagainArm', 'doanAlaskaSongBang', 'akTauSongBang', 'akDoanTuyet', 'doanAlaskaTuyet', 'akThuyPhiCo', 'doanAlaskaSealife', 'akDuongMuaThu', 'doanSeattle', 'doanBoeing', 'buaCuaSeattle'] },
 ];
 export const albumById = (id: AlbumId) => ALBUMS.find((a) => a.id === id)!;
 
