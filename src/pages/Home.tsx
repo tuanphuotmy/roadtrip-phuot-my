@@ -21,7 +21,7 @@ const TYPE_ICON: Record<string, string> = {
 };
 
 // 4 ảnh đoàn đứng cùng dàn xe — đổi ảnh: sửa danh sách này
-const HERO_SLIDES = ['heroBanner', 'heroZion', 'heroFlagstaff', 'heroXepHang', 'heroUtah', 'heroNapa', 'heroRedCanyon'] as const;
+const HERO_SLIDES = ['heroBanner', 'heroZion', 'akCucQuangChoKeo', 'heroFlagstaff', 'akHoXanhSongBang', 'heroXepHang', 'akChoKeo', 'heroNapa', 'moraineLake', 'heroRedCanyon', 'akCucQuang', 'akTauNgamSongBang'] as const;
 
 export default function Home() {
   // Slide banner đã có chữ riêng: ẩn khung tiêu đề nổi trên máy tính để không đè chữ

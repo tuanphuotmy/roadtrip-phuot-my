@@ -176,6 +176,12 @@ export const MEDIA = {
   akCucQuangChoKeo: p('ak-cuc-quang-cho-keo', 'Bắc cực quang phủ kín bầu trời trên đàn chó kéo và xe trượt tuyết ở Fairbanks', 1415, 943),
   akTauNgamSongBang: p('ak-tau-ngam-song-bang', 'Du thuyền ngắm sông băng chở đầy khách áp sát mặt băng xanh', 480, 320),
   akHoXanhSongBang: p('ak-ho-xanh-song-bang', 'Người đi bộ trên sông băng bên hồ nước xanh ngọc giữa núi tuyết Alaska', 1600, 1067),
+  akAnchorage: p('ak-anchorage', 'Thành phố Anchorage lên đèn bên vịnh biển, dãy núi tuyết Chugach phía sau', 678, 452),
+  sdMonumentDuong: p('sd-monument-duong', 'Đường 163 dẫn vào Monument Valley lúc bình minh, biển báo Monument Valley 4 dặm phía trước', 1600, 901),
+  sdDuongAgathla: p('sd-duong-agathla', 'Đường thẳng tắp giữa đồng cỏ vàng hướng về đỉnh núi đá Agathla gần Kayenta, Arizona', 1600, 900),
+  sdMonumentBinhMinh: p('sd-monument-binh-minh', 'Toàn cảnh các khối đá Monument Valley trong ánh sáng sớm', 1600, 900),
+  sdBanTaiBienUtah: p('sd-ban-tai-bien-utah', 'Tuấn Phùng dang tay trên xe bán tải trước biển Welcome to Utah, Monument Valley phía sau', 1600, 901),
+  sdGoldfield: p('sd-goldfield', 'Phố gỗ miền Tây ở thị trấn ma Goldfield dưới chân dãy núi Superstition, Arizona', 1600, 1067),
   moraineLake: p('moraine-lake', 'Hồ Moraine xanh ngọc dưới Thung lũng Mười Đỉnh, Vườn quốc gia Banff', 800, 481),
   tuanPhung: p('tuan-phung', 'Tuấn Phùng – người sáng lập Phượt Mỹ, đeo micro dẫn đoàn, phía sau là dàn xe caravan và Monument Valley', 720, 720),
   // Ảnh minh hoạ (vẽ) cho chỗ chưa có ảnh thật — thay bằng ảnh thật khi có
@@ -212,9 +218,9 @@ export const ALBUMS: Album[] = [
   { id: 'noel', title: 'Caravan Noel – miền Tây nước Mỹ', note: 'California · Nevada · Utah · Arizona — mùa đông', cover: 'heroUtah',
     photos: ['heroUtah', 'heroNapa', 'doanUtahBang', 'heroRedCanyon', 'heroGlenCanyon', 'doanNapaBang', 'doanMeta', 'doanBaoTangXe', 'doanSantaBarbara', 'doanSolvang', 'doanKhachSan'] },
   { id: 'utah-arizona', title: 'Utah – Arizona tự lái', note: 'Zion · Bryce · Horseshoe Bend · Valley of Fire · Monument Valley', cover: 'monumentValley',
-    photos: ['monumentValley', 'monumentXe', 'archesVom', 'archesDelicate', 'duongArizona', 'utazDoanHang', 'utazDoanSaMac', 'utazBryce', 'utazHorseshoe', 'utazTrenXe', 'utazValleyFire', 'utazValleyFireBien', 'utazBienArizona', 'utazZionDanXe', 'utazZionDoan'] },
+    photos: ['monumentValley', 'sdBanTaiBienUtah', 'sdMonumentDuong', 'monumentXe', 'sdDuongAgathla', 'sdMonumentBinhMinh', 'sdGoldfield', 'archesVom', 'archesDelicate', 'duongArizona', 'utazDoanHang', 'utazDoanSaMac', 'utazBryce', 'utazHorseshoe', 'utazTrenXe', 'utazValleyFire', 'utazValleyFireBien', 'utazBienArizona', 'utazZionDanXe', 'utazZionDoan'] },
   { id: 'alaska', title: 'Caravan Alaska', note: 'Anchorage · Turnagain Arm · sông băng · Seward · Seattle', cover: 'akTurnagainArm',
-    photos: ['akTurnagainArm', 'akTrucThangSongBang', 'akCucQuangChoKeo', 'akTrucThangMatBang', 'akChoKeo', 'doanAlaskaTurnagain', 'akTauNgamSongBang', 'akMatSongBang', 'akHoXanhSongBang', 'akCucQuang', 'doanAlaskaSongBang', 'akDoanTuyet', 'doanAlaskaTuyet', 'doanAlaskaSealife', 'akThungLungMuaThu', 'akDuongMuaThu', 'doanSeattle', 'doanBoeing', 'buaCuaSeattle'] },
+    photos: ['akTurnagainArm', 'akTrucThangSongBang', 'akCucQuangChoKeo', 'akTrucThangMatBang', 'akChoKeo', 'akAnchorage', 'doanAlaskaTurnagain', 'akTauNgamSongBang', 'akMatSongBang', 'akHoXanhSongBang', 'akCucQuang', 'doanAlaskaSongBang', 'akDoanTuyet', 'doanAlaskaTuyet', 'doanAlaskaSealife', 'akThungLungMuaThu', 'akDuongMuaThu', 'doanSeattle', 'doanBoeing', 'buaCuaSeattle'] },
 ];
 export const albumById = (id: AlbumId) => ALBUMS.find((a) => a.id === id)!;
 
