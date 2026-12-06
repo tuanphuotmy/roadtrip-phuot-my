@@ -232,6 +232,7 @@ function VideoList() {
         ))}
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((v) => <YouTubeCard key={v.id} id={v.id} title={v.title} />)}
         {topic === 'all' && (
           <div>
             <VideoEmbed title="Video mới nhất kênh PHƯỢT MỸ TV"
@@ -240,7 +241,6 @@ function VideoList() {
             <p className="mt-2 font-bold leading-[22px]">Video mới nhất (tự cập nhật)</p>
           </div>
         )}
-        {list.map((v) => <YouTubeCard key={v.id} id={v.id} title={v.title} />)}
       </div>
     </>
   );
