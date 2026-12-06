@@ -153,10 +153,10 @@ export function Chips({ items, active }: { items: { label: string; to: string }[
 }
 
 /* ---------- Video: chỉ tải khung phát khi bấm ---------- */
-export function VideoEmbed({ src, title, poster }: { src: string; title: string; poster: ReactNode }) {
+export function VideoEmbed({ src, title, poster, vertical = false }: { src: string; title: string; poster: ReactNode; vertical?: boolean }) {
   const [play, setPlay] = useState(false);
   return (
-    <div className="relative aspect-video overflow-hidden rounded-lg bg-navy">
+    <div className={`relative overflow-hidden rounded-lg bg-navy ${vertical ? 'aspect-[9/16]' : 'aspect-video'}`}>
       {play ? (
         <iframe src={src} title={title} className="h-full w-full" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="lazy" />
       ) : (
@@ -172,15 +172,17 @@ export function VideoEmbed({ src, title, poster }: { src: string; title: string;
 }
 
 /* ---------- Video YouTube: ảnh bìa từ YouTube, bấm mới tải khung phát ---------- */
-export function YouTubeCard({ id, title }: { id: string; title: string }) {
+// short = video dọc (YouTube Shorts): khung 9:16, ảnh bìa cắt giữa
+export function YouTubeCard({ id, title, short = false }: { id: string; title: string; short?: boolean }) {
   return (
     <div>
       <VideoEmbed
         title={title}
+        vertical={short}
         src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
         poster={<img src={ytThumb(id)} alt="" loading="lazy" decoding="async" width={480} height={360} className="h-full w-full object-cover" />}
       />
-      <p className="mt-2 font-bold leading-[22px]">{title}</p>
+      <p className={`mt-2 font-bold ${short ? 'text-sm leading-5' : 'leading-[22px]'}`}>{title}</p>
     </div>
   );
 }

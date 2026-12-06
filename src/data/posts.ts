@@ -159,5 +159,22 @@ const BASE_POSTS: Post[] = [
 
 export const POSTS: Post[] = [...BASE_POSTS, ...GUIDE_POSTS];
 
+// Video YouTube liên quan nhất cho từng bài (mã video thường hoặc Shorts của kênh PHƯỢT MỸ TV).
+// Hiện ở cuối bài, mục "Video liên quan". Thêm/sửa: dán mã 11 ký tự vào đúng bài.
+export const POST_VIDEOS: Record<string, string[]> = {
+  'visa-canada-khi-di-duong-bo-tu-my': ['1DliZW5xxyg', 'Uvm4lboQGEs'],
+  'preparation-guide': ['1IN7i-nUrdY', 'O_iUwEr56xM', 'alK7sZav-Kc'],
+  'driving-safety': ['SsQF5TZgVxs', 'Ftvwa260fbA', 'alK7sZav-Kc'],
+  'phi-cong-vien-quoc-gia-my-2026-khach-quoc-te': ['kJDrBH9i8AE', 'SGczrF0r4p4'],
+  'road-trip-xuyen-my-chon-lo-trinh': ['4oYdhutoCQA', '67jYmz-r5BA', '7Q4Q19EsDLU'],
+  'top-10-destinations': ['kJDrBH9i8AE', 'dNQ6NM-zNFQ', 'SGczrF0r4p4'],
+  'antelope-canyon-kinh-nghiem': ['uV0ugPPl5Tk'],
+  'yellowstone-kinh-nghiem-mua-nao-di': ['1IN7i-nUrdY'],
+  'alaska-seward-highway-song-bang': ['vpAFqk-ixcw'],
+  'banff-lake-louise-moraine-lake-2026': ['_yISlpCEtC0'],
+  'caravan-my-canada-thang-9': ['_yISlpCEtC0'],
+  'nhat-ky-caravan-noel-mien-tay': ['penIQxoH1dk', 'uV0ugPPl5Tk'],
+  'nhat-ky-caravan-alaska-mua-he': ['vpAFqk-ixcw'],
+};
 export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug);
 export const sortedPosts = () => [...POSTS].sort((a, b) => b.date.localeCompare(a.date));

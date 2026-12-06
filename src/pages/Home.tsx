@@ -105,7 +105,7 @@ export default function Home() {
         <SectionHead title="Ảnh các đoàn Roadtrip Caravan" more={{ to: '/goc-chia-se#album', label: 'Album' }} />
         <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {ALBUMS.slice(0, 4).map((a, i) => (
-            <Link key={a.title} to="/goc-chia-se#album" className={`group relative overflow-hidden rounded-lg ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>
+            <Link key={a.id} to={`/goc-chia-se#album-${a.id}`} className={`group relative overflow-hidden rounded-lg ${i === 0 ? 'col-span-2 row-span-2' : ''}`}>
               <Media k={a.cover} className={i === 0 ? 'h-56 w-full lg:h-full' : 'h-36 w-full lg:h-44'} sizes="(max-width: 1024px) 50vw, 300px" />
               <span className="absolute inset-x-0 bottom-0 bg-navy/85 px-3 py-1.5 text-sm font-bold text-cream">{a.title}</span>
             </Link>

@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { Seo, breadcrumbLd, imageUrl } from '../components/Seo';
 import { Media } from '../components/Media';
+import { Gallery } from '../components/Gallery';
+import { albumById } from '../data/media';
 import { Icon } from '../components/Icon';
 import { Breadcrumbs, StatusBadge, Section, LeadForm, TourRail, DestCard } from '../components/ui';
 import { TOURS, tourBySlug, isBookable, type Tour } from '../data/tours';
@@ -14,6 +16,8 @@ export default function TourDetail() {
   if (!tour) return <Navigate to="/tour" replace />;
   const related = TOURS.filter((t) => t.slug !== tour.slug && isBookable(t) && t.countries.some((c) => tour.countries.includes(c))).slice(0, 3);
   const dests = (tour.destinations ?? []).map(destinationBySlug).filter(Boolean);
+  const album = tour.album ? albumById(tour.album) : null;
+  const photos = album ? [...new Set([...(tour.gallery ?? []), ...album.photos])] : [];
 
   return (
     <>
@@ -99,6 +103,16 @@ export default function TourDetail() {
             <Block title="Lịch trình">
               {tour.itineraryNote && <p className="mb-2 text-sm text-mountain">{tour.itineraryNote}</p>}
               <Itinerary days={tour.itinerary} />
+            </Block>
+          )}
+
+          {album && (
+            <Block title="Ảnh các đoàn đã đi">
+              <p className="-mt-1 mb-3 text-[15px] text-mountain">
+                {album.title} · {photos.length} ảnh. Bấm ảnh để xem lớn, vuốt để chuyển ảnh.{' '}
+                <Link to={`/goc-chia-se#album-${album.id}`} className="font-bold text-navy underline">Xem cả album</Link>
+              </p>
+              <Gallery photos={photos} />
             </Block>
           )}
 

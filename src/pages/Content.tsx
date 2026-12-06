@@ -4,10 +4,10 @@ import { Seo, breadcrumbLd, imageUrl } from '../components/Seo';
 import { Media } from '../components/Media';
 import { PageHero, Section, DestCard, PostCard, TourGrid, Chips, VideoEmbed, YouTubeCard, CtaBand, Breadcrumbs } from '../components/ui';
 import { DESTINATIONS, destinationBySlug } from '../data/destinations';
-import { POSTS, POST_CATEGORIES, postBySlug, sortedPosts, type Block, type PostCategory } from '../data/posts';
+import { POSTS, POST_CATEGORIES, POST_VIDEOS, postBySlug, sortedPosts, type Block, type PostCategory } from '../data/posts';
 import { TOURS, tourBySlug, type Tour } from '../data/tours';
 import { useState } from 'react';
-import { ALBUMS, VIDEO_TOPICS, YOUTUBE_VIDEOS, YOUTUBE_UPLOADS_PLAYLIST, type VideoTopic } from '../data/media';
+import { ALBUMS, VIDEO_TOPICS, YOUTUBE_VIDEOS, YOUTUBE_SHORTS, YOUTUBE_UPLOADS_PLAYLIST, videoById, isShort, type VideoTopic } from '../data/media';
 import { Gallery } from '../components/Gallery';
 import { LEGACY_PROOF, SITE, SOCIAL } from '../data/site';
 import { GROUPS } from '../data/taxonomy';
@@ -108,10 +108,27 @@ export function PostPage() {
         <Media k={post.cover} priority className="mt-5 h-56 w-full rounded-lg lg:h-80" sizes="(max-width: 768px) 100vw, 768px" />
         <div className="mt-6 space-y-4 text-[17px] leading-[28px]">{post.body.map((b, i) => <PostBlock key={i} b={b} />)}</div>
       </article>
+      <PostVideos ids={POST_VIDEOS[post.slug] ?? []} />
       {tours.length > 0 && <Section><h2 className="mb-4 font-display text-2xl font-bold">Tour liên quan</h2><TourGrid tours={tours} /></Section>}
       <CtaBand />
       <div className="h-10" />
     </>
+  );
+}
+
+/* Video YouTube liên quan cuối bài: video thường khung ngang, Shorts khung dọc */
+function PostVideos({ ids }: { ids: string[] }) {
+  const vids = ids.map(videoById).filter((v): v is { id: string; title: string } => !!v);
+  if (!vids.length) return null;
+  const long = vids.filter((v) => !isShort(v.id));
+  const shorts = vids.filter((v) => isShort(v.id));
+  return (
+    <section className="mx-auto max-w-3xl px-4 pt-10">
+      <h2 className="mb-1 font-display text-2xl font-bold">Video liên quan</h2>
+      <p className="mb-4 text-mountain">Từ kênh YouTube PHƯỢT MỸ TV. Bấm để xem ngay trên trang.</p>
+      {long.length > 0 && <div className="grid gap-5 sm:grid-cols-2">{long.map((v) => <YouTubeCard key={v.id} id={v.id} title={v.title} />)}</div>}
+      {shorts.length > 0 && <div className={`grid grid-cols-2 gap-3 sm:grid-cols-4 ${long.length ? 'mt-5' : ''}`}>{shorts.map((v) => <YouTubeCard key={v.id} id={v.id} title={v.title} short />)}</div>}
+    </section>
   );
 }
 
@@ -150,6 +167,13 @@ export function Share() {
         <h2 className="mb-1 font-display text-2xl font-bold">Video từ kênh PHƯỢT MỸ TV</h2>
         <p className="mb-3 text-mountain">Video xem trực tiếp từ YouTube nên trang vẫn nhẹ. Bấm vào ảnh để phát.</p>
         <VideoList />
+        <h3 className="mb-1 mt-8 font-display text-xl font-bold">Video ngắn (Shorts)</h3>
+        <p className="mb-3 text-mountain">Clip dọc 1 phút từ các chuyến đi. Vuốt ngang để xem thêm.</p>
+        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+          {YOUTUBE_SHORTS.map((v) => (
+            <div key={v.id} className="w-[44%] shrink-0 snap-start sm:w-auto"><YouTubeCard id={v.id} title={v.title} short /></div>
+          ))}
+        </div>
         <a href={SOCIAL.find((s) => s.key === 'youtube')!.href} target="_blank" rel="noopener noreferrer"
           className="mt-5 inline-flex min-h-[48px] items-center rounded-lg border-[1.5px] border-navy px-5 font-bold">Xem tất cả trên YouTube và đăng ký kênh</a>
       </Section>
@@ -159,7 +183,7 @@ export function Share() {
         <p className="mb-4 text-mountain">{ALBUMS.reduce((n, a) => n + a.photos.length, 0)} ảnh thật từ các đoàn. Bấm ảnh để xem lớn.</p>
         <div className="space-y-10">
           {ALBUMS.map((a) => (
-            <div key={a.title}>
+            <div key={a.id} id={`album-${a.id}`} className="scroll-mt-20">
               <h3 className="font-display text-xl font-bold">{a.title}</h3>
               <p className="mb-3 text-sm text-mountain">{a.note} · {a.photos.length} ảnh</p>
               <Gallery photos={a.photos} />

@@ -77,6 +77,74 @@ export const MEDIA = {
   heroZion: p('hero-doan-zion', 'Đoàn caravan Phượt Mỹ ngồi trên dàn xe dán logo Phượt Mỹ giữa hẻm núi đá đỏ Zion', 1393, 929, 'Zion National Park, Utah'),
   heroFlagstaff: p('hero-flagstaff-route66', 'Đoàn Phượt Mỹ ngồi quanh biểu tượng Route 66 kỷ niệm 100 năm trước ga Amtrak Flagstaff', 1440, 810, 'Route 66, Flagstaff, Arizona'),
   heroXepHang: p('hero-doan-xep-hang-xe', 'Đoàn caravan Phượt Mỹ giơ tay chào bên hàng xe đỗ dọc phố', 1440, 810, 'Ngày lăn bánh của đoàn'),
+  // Bổ sung 12/2026 — ảnh đoàn từ Drive "ẢNH ĐOÀN 2026", "CARAVAN 2026", "TOUR100"
+  btdsSevenMagic: p('btds-seven-magic', 'Khách Phượt Mỹ bên các cột đá màu Seven Magic Mountains gần Las Vegas', 1200, 1600, 'Seven Magic Mountains, Nevada'),
+  btdsDoanTuyet: p('btds-doan-tuyet', 'Đoàn khách áo màu sặc sỡ đứng thành hàng trên cao nguyên tuyết, rừng thông phía sau', 1600, 1200, 'Hành trình Bờ Tây di sản'),
+  btdsBuaToi: p('btds-bua-toi', 'Đoàn khách quây quần bên bàn tròn trong bữa tối', 1600, 1200, 'Bữa tối của đoàn'),
+  btdsRedCanyon: p('btds-red-canyon', 'Đoàn khách đứng dưới cổng đá đỏ Red Canyon', 1200, 1600, 'Red Canyon, Utah'),
+  btdsRedCanyon2: p('btds-red-canyon-2', 'Đoàn khách tạo dáng trên đường xuyên cổng đá đỏ Red Canyon', 1600, 1200, 'Red Canyon, Utah'),
+  btdsBryce: p('btds-bryce', 'Đoàn khách chụp ảnh trên vành vực Bryce Canyon với rừng cột đá hoodoo', 1600, 1200, 'Bryce Canyon, Utah'),
+  btdsBryce2: p('btds-bryce-2', 'Nhóm khách bên lan can ngắm cảnh Bryce Canyon', 1600, 1200, 'Bryce Canyon, Utah'),
+  btdsMomDa: p('btds-mom-da', 'Khách ngồi trên mỏm đá đỏ nhìn ra hẻm vực', 1200, 1600, 'Hành trình Bờ Tây di sản'),
+  btdsHorseshoe: p('btds-horseshoe', 'Khách ngồi trên mép vực Horseshoe Bend, khúc sông Colorado uốn hình móng ngựa', 1600, 1200, 'Horseshoe Bend, Arizona'),
+  btdsDoanDu: p('btds-doan-du', 'Nhóm khách nữ áo màu dưới ô che nắng', 1200, 1600, 'Hành trình Bờ Tây di sản'),
+  btdsCarlHayden: p('btds-carl-hayden', 'Khách bên biển Carl Hayden Visitor Center ở đập Glen Canyon', 1200, 1600, 'Đập Glen Canyon, Arizona'),
+  dtPier39: p('dt-pier39', 'Đoàn khách trước Hard Rock Cafe ở bến Pier 39, San Francisco', 1200, 1600, 'Pier 39, San Francisco'),
+  calSolvang: p('cal-solvang', 'Đoàn khách trên phố làng Đan Mạch Solvang, cối xay gió phía sau', 1200, 1600, 'Làng Solvang, California'),
+  calMidway: p('cal-midway', 'Nhóm khách trên cầu gỗ trước tàu sân bay USS Midway', 1600, 1200, 'Tàu sân bay USS Midway, San Diego'),
+  dtCapitol: p('dt-capitol', 'Đoàn khách trước Điện Capitol Hoa Kỳ ở Washington DC', 1200, 1600, 'Điện Capitol, Washington DC'),
+  dtGoldenGate: p('dt-golden-gate', 'Nhóm khách trên đài ngắm cầu Cổng Vàng Golden Gate', 1200, 1600, 'Cầu Golden Gate, San Francisco'),
+  dtTimesSquare: p('dt-times-square', 'Khách Phượt Mỹ giữa Quảng trường Thời Đại Times Square, New York', 960, 1280, 'Quảng trường Thời Đại, New York'),
+  calOldTown: p('cal-old-town', 'Đoàn khách bên biển Old Town San Diego State Historic Park', 1600, 1200, 'Old Town, San Diego'),
+  dtLasVegas: p('dt-las-vegas', 'Đoàn khách trước biển Welcome to Fabulous Las Vegas', 1600, 1200, 'Las Vegas, Nevada'),
+  dtAnhDao: p('dt-anh-dao', 'Hai khách dưới tán hoa anh đào bên hồ Tidal Basin', 1200, 1600, 'Mùa hoa anh đào, Washington DC'),
+  dtWashingtonMonument: p('dt-washington-monument', 'Đoàn khách trên National Mall, đài tưởng niệm Washington phía sau', 1600, 1200, 'National Mall, Washington DC'),
+  dtTuDo: p('dt-tu-do', 'Đoàn khách trước tượng Nữ thần Tự do, New York', 1200, 1600, 'Tượng Nữ thần Tự do, New York'),
+  dtHollywood: p('dt-hollywood', 'Đoàn khách đông người trước nhà hát TCL Chinese ở Hollywood', 1600, 1200, 'Nhà hát TCL Chinese, Hollywood'),
+  calGoogle: p('cal-google', 'Nhóm khách cùng chiếc xe đạp Google trước trụ sở Google', 1200, 1600, 'Trụ sở Google, Thung lũng Silicon'),
+  utazDoanSaMac: p('utaz-doan-sa-mac', 'Đoàn khách hơn hai mươi người đứng thành hàng dài giữa sa mạc', 1600, 900, 'Hành trình caravan miền Tây'),
+  utazBryce: p('utaz-bryce', 'Nhóm khách giơ tay giữa rừng cột đá hoodoo Bryce Canyon', 1600, 1200, 'Bryce Canyon, Utah'),
+  utazHorseshoe: p('utaz-horseshoe', 'Đoàn khách tạo dáng trên mép vực Horseshoe Bend', 1600, 1200, 'Horseshoe Bend, Arizona'),
+  utazTrenXe: p('utaz-tren-xe', 'Khách cười vui trong xe SUV của đoàn trên đường đi', 1600, 1200, 'Trên xe caravan tự lái'),
+  utazValleyFire: p('utaz-valley-fire', 'Nhóm khách trong hốc đá sa thạch đỏ ở Valley of Fire', 1600, 1200, 'Valley of Fire, Nevada'),
+  utazValleyFireBien: p('utaz-valley-fire-bien', 'Khách bên biển Valley of Fire State Park', 1600, 1200, 'Valley of Fire, Nevada'),
+  utazDoanHang: p('utaz-doan-hang', 'Đoàn khách đứng thành hàng ngang chụp ảnh lưu niệm', 1600, 900, 'Hành trình caravan miền Tây'),
+  famXePhuotMy: p('fam-xe-phuot-my', 'Khách đứng tựa xe bán tải dán logo Phượt Mỹ giữa vùng đá đỏ Arizona', 1600, 1067, 'Xe caravan Phượt Mỹ, Arizona'),
+  famAntelope: p('fam-antelope', 'Đoàn khách chụp ảnh trong lòng hẻm núi Antelope Canyon', 1600, 1067, 'Antelope Canyon, Arizona'),
+  famDanXe: p('fam-dan-xe', 'Đoàn khách ngồi trên nắp capo dàn xe xếp hàng ngang dưới biển chào mừng bang Utah', 1600, 900, 'Cửa ngõ Utah'),
+  famDoanXeSaMac: p('fam-doan-xe-sa-mac', 'Đoàn khách đeo huy chương hành trình, dàn xe xếp hàng phía sau giữa vùng đá đỏ', 1600, 1200, 'Page, Arizona'),
+  famBienUtah: p('fam-bien-utah', 'Hai khách đứng giữa dàn xe trước biển chào mừng bang Utah', 1200, 1600, 'Cửa ngõ Utah'),
+  famHorseshoeDoan: p('fam-horseshoe-doan', 'Đoàn khách giơ tay trên mép vực Horseshoe Bend', 1600, 1085, 'Horseshoe Bend, Arizona'),
+  famCauGlen: p('fam-cau-glen', 'Nhóm khách bên lan can, đập và cầu thép Glen Canyon phía sau', 1600, 900, 'Đập Glen Canyon, Arizona'),
+  famZion: p('fam-zion', 'Đoàn khách trên đường xuyên vùng núi đá Zion', 1200, 1600, 'Zion National Park, Utah'),
+  famNhanXe: p('fam-nhan-xe', 'Nhóm khách vui vẻ bên dàn xe bán tải GMC trong bãi xe', 1600, 1067, 'Ngày nhận xe của đoàn'),
+  famXeDurango: p('fam-xe-durango', 'Khách giơ tay bên xe SUV trắng dán logo Phượt Mỹ giữa núi đá', 1600, 1200, 'Xe caravan Phượt Mỹ'),
+  famSongLungDa: p('fam-song-lung-da', 'Đoàn khách nắm tay nhau trên sống lưng đá đỏ dưới trời xanh', 1600, 1200, 'Hành trình caravan miền Tây'),
+  famXeDoan: p('fam-xe-doan', 'Nhóm khách đứng trước xe SUV có logo Phượt Mỹ', 1600, 1200, 'Xe caravan Phượt Mỹ'),
+  famHorseshoe: p('fam-horseshoe', 'Đoàn khách đứng dọc mép vực Horseshoe Bend', 1600, 1200, 'Horseshoe Bend, Arizona'),
+  famPhuocLocTho: p('fam-phuoc-loc-tho', 'Đoàn khách trước khu thương mại Phước Lộc Thọ ở Little Saigon', 1600, 1200, 'Phước Lộc Thọ, Little Saigon'),
+  famValleyFire: p('fam-valley-fire', 'Đoàn khách giơ tay sau biển Valley of Fire State Park', 1600, 1200, 'Valley of Fire, Nevada'),
+  famAntelope2: p('fam-antelope-2', 'Đoàn khách đông người trong hẻm núi Antelope Canyon', 1200, 1600, 'Antelope Canyon, Arizona'),
+  dtLincoln: p('dt-lincoln', 'Đoàn khách đông người trên bậc thềm Đài tưởng niệm Lincoln', 1600, 1200, 'Đài tưởng niệm Lincoln, Washington DC'),
+  dtTimesSquareDem: p('dt-times-square-dem', 'Đoàn khách giữa biển đèn quảng cáo Times Square ban đêm', 1200, 1600, 'Quảng trường Thời Đại về đêm, New York'),
+  dtWtc: p('dt-wtc', 'Đoàn khách đông người dưới tòa tháp One World Trade Center', 1200, 1600, 'One World Trade Center, New York'),
+  dtIndependence: p('dt-independence', 'Đoàn khách trên bãi cỏ trước tòa Independence Hall, Philadelphia', 1600, 1200, 'Independence Hall, Philadelphia'),
+  dtAoDai: p('dt-ao-dai', 'Nhóm khách nữ mặc áo dài nhiều màu đứng thành hàng', 1200, 1600, 'Hành trình Đông Tây Hoa Kỳ'),
+  dtManhattan: p('dt-manhattan', 'Bốn khách nữ bên lan can bờ cảng, đường chân trời Manhattan phía sau', 1600, 1066, 'Toàn cảnh Manhattan, New York'),
+  btdsRoute66Kingman: p('btds-route66-kingman', 'Nhóm khách dưới cột biển lịch sử Route 66 ở Kingman', 1600, 901, 'Route 66, Kingman, Arizona'),
+  calBeverlyHills: p('cal-beverly-hills', 'Đoàn khách ngồi trước biển Beverly Hills giữa công viên', 1200, 1600, 'Beverly Hills, Los Angeles'),
+  dtPhoWall: p('dt-pho-wall', 'Ba khách nữ bên tượng bò đồng Charging Bull ở Phố Wall', 1200, 1600, 'Tượng bò Phố Wall, New York'),
+  btdsHoover: p('btds-hoover', 'Đoàn khách bên biển xanh Hoover Dam giữa núi đá', 1600, 1200, 'Đập Hoover, Nevada'),
+  calNapa: p('cal-napa', 'Đoàn khách đông người trước biển chào mừng thung lũng rượu vang Napa Valley', 1600, 900, 'Napa Valley, California'),
+  utazBienArizona: p('utaz-bien-arizona', 'Đoàn khách ngồi trên thùng xe bán tải đỏ, dàn xe dừng dưới biển chào mừng bang Arizona', 1600, 900, 'Cửa ngõ Arizona'),
+  utazZionDanXe: p('utaz-zion-dan-xe', 'Đoàn khách và dàn xe dán logo Phượt Mỹ xếp hàng dưới vách đá Zion', 1600, 675, 'Zion National Park, Utah'),
+  utazZionDoan: p('utaz-zion-doan', 'Nhóm khách bên xe dán logo Phượt Mỹ giữa vách đá Zion', 900, 1600, 'Zion National Park, Utah'),
+  mycaCoMyCanada: p('myca-co-my-canada', 'Đoàn khách bên xe dưới cờ Mỹ, cờ Canada và cờ bang Montana', 1200, 1600, 'Biên giới Montana – Canada'),
+  hopDoanTour100: p('hop-doan-tour100', 'Đoàn khách và đội ngũ trong buổi họp đoàn trước chuyến Đông Tây Hoa Kỳ', 1600, 1066, 'Họp đoàn Tour 100'),
+  mycaGlacier: p('myca-glacier', 'Đoàn khách bên biển gỗ Glacier National Park, núi đá và rừng thu phía sau', 1600, 1298, 'Glacier National Park, Montana'),
+  mycaIcefield: p('myca-icefield', 'Khách bên xe bánh khổng lồ Ice Explorer trên sông băng Columbia Icefield', 1280, 960, 'Columbia Icefield, Alberta'),
+  mycaGastown: p('myca-gastown', 'Nhóm khách chụp ảnh tự sướng bên đồng hồ hơi nước Gastown, Vancouver', 1276, 956, 'Gastown, Vancouver'),
+  mycaBuaCom: p('myca-bua-com', 'Đoàn khách nâng bát bên mâm cơm nhà trong hành trình Mỹ – Canada', 1600, 1200, 'Bữa cơm nhà của đoàn'),
   // Ảnh minh hoạ (vẽ) cho chỗ chưa có ảnh thật — thay bằng ảnh thật khi có
   illusGraduation: i('graduation', 'Ảnh minh hoạ: lễ tốt nghiệp tại Mỹ'),
   illusRiver: i('river', 'Ảnh minh hoạ: sông Mississippi'),
@@ -94,22 +162,28 @@ export const MEDIA = {
 
 export type MediaKey = keyof typeof MEDIA;
 
-// Ảnh dùng cho Album trên Góc chia sẻ
-export const ALBUMS: { title: string; note: string; cover: MediaKey; photos: MediaKey[] }[] = [
-  { title: 'Caravan Noel – miền Tây nước Mỹ', note: 'California · Nevada · Utah · Arizona — mùa đông 2023', cover: 'heroUtah',
+// Album ảnh theo chuyến: dùng chung cho Góc chia sẻ và phần "Ảnh các đoàn" trên trang tour (tour.album).
+export type AlbumId = 'noel' | 'my-canada' | 'alaska' | 'utah-arizona' | 'bo-tay' | 'california' | 'fam-2026' | 'dong-tay';
+export interface Album { id: AlbumId; title: string; note: string; cover: MediaKey; photos: MediaKey[] }
+export const ALBUMS: Album[] = [
+  { id: 'fam-2026', title: 'Fam Caravan 2026', note: 'Hai đoàn caravan tháng 1/2026: Little Saigon · Nevada · Arizona · Utah', cover: 'famDoanXeSaMac',
+    photos: ['famDoanXeSaMac', 'famXePhuotMy', 'famAntelope', 'famDanXe', 'famBienUtah', 'famHorseshoeDoan', 'famCauGlen', 'famZion', 'famNhanXe', 'famXeDurango', 'famSongLungDa', 'famXeDoan', 'famHorseshoe', 'famPhuocLocTho', 'famValleyFire', 'famAntelope2', 'doanArizona', 'vachDaDo'] },
+  { id: 'my-canada', title: 'Caravan Mỹ – Canada mùa thu', note: 'Seattle · Vancouver · Victoria · Kelowna · Rockies · Glacier · Yellowstone', cover: 'doanSeattle',
+    photos: ['doanSeattle', 'doanBoeing', 'doanPhaCanada', 'doanVictoria', 'doanKelowna', 'doanAlberta', 'capDoiAlberta', 'doanColumbia', 'doanOldFaithful', 'doanVancouver', 'buaPho', 'mycaCoMyCanada', 'mycaGlacier', 'mycaIcefield', 'mycaGastown', 'mycaBuaCom'] },
+  { id: 'bo-tay', title: 'Bờ Tây di sản & Route 66', note: 'Las Vegas · Hoover Dam · Route 66 · Antelope · Horseshoe Bend · Bryce · Zion', cover: 'doanAntelope',
+    photos: ['doanAntelope', 'doanRoute66', 'xeZion', 'lasVegas', 'route66', 'btdsSevenMagic', 'btdsDoanTuyet', 'btdsBuaToi', 'btdsRedCanyon', 'btdsRedCanyon2', 'btdsBryce', 'btdsBryce2', 'btdsMomDa', 'btdsHorseshoe', 'btdsDoanDu', 'btdsCarlHayden', 'btdsRoute66Kingman', 'btdsHoover'] },
+  { id: 'california', title: 'Caravan California', note: 'San Francisco · Napa · Thung lũng Silicon · Yosemite · Los Angeles · San Diego', cover: 'doanYosemite',
+    photos: ['doanYosemite', 'calNapa', 'calGoogle', 'dtGoldenGate', 'dtPier39', 'calSolvang', 'calBeverlyHills', 'dtHollywood', 'calMidway', 'calOldTown', 'caravanTuyet', 'buaToiDoan', 'heroNapa', 'doanNapaBang', 'doanMeta', 'doanSantaBarbara', 'doanSolvang'] },
+  { id: 'dong-tay', title: 'Đông Tây Hoa Kỳ', note: 'New York · Philadelphia · Washington DC · Las Vegas · Los Angeles · San Francisco', cover: 'dtLincoln',
+    photos: ['dtLincoln', 'dtTuDo', 'dtTimesSquare', 'dtTimesSquareDem', 'dtWtc', 'dtPhoWall', 'dtManhattan', 'dtIndependence', 'dtCapitol', 'dtWashingtonMonument', 'dtAnhDao', 'hoaAnhDaoDC', 'dtAoDai', 'dtLasVegas', 'dtHollywood', 'dtGoldenGate', 'dtPier39'] },
+  { id: 'noel', title: 'Caravan Noel – miền Tây nước Mỹ', note: 'California · Nevada · Utah · Arizona — mùa đông', cover: 'heroUtah',
     photos: ['heroUtah', 'heroNapa', 'doanUtahBang', 'heroRedCanyon', 'heroGlenCanyon', 'doanNapaBang', 'doanMeta', 'doanBaoTangXe', 'doanSantaBarbara', 'doanSolvang', 'doanKhachSan'] },
-  { title: 'Caravan Mỹ – Canada mùa thu', note: 'Seattle · Vancouver · Victoria · Kelowna · Rockies · Yellowstone', cover: 'doanSeattle',
-    photos: ['doanSeattle', 'doanBoeing', 'doanPhaCanada', 'doanVictoria', 'doanKelowna', 'doanAlberta', 'capDoiAlberta', 'doanColumbia', 'doanOldFaithful', 'doanVancouver', 'buaPho'] },
-  { title: 'Caravan Alaska mùa hè', note: 'Anchorage · Turnagain Arm · sông băng · Seward', cover: 'doanAlaskaTurnagain',
+  { id: 'utah-arizona', title: 'Utah – Arizona tự lái', note: 'Zion · Bryce · Horseshoe Bend · Valley of Fire · Monument Valley', cover: 'monumentValley',
+    photos: ['monumentValley', 'monumentXe', 'archesVom', 'archesDelicate', 'duongArizona', 'utazDoanHang', 'utazDoanSaMac', 'utazBryce', 'utazHorseshoe', 'utazTrenXe', 'utazValleyFire', 'utazValleyFireBien', 'utazBienArizona', 'utazZionDanXe', 'utazZionDoan'] },
+  { id: 'alaska', title: 'Caravan Alaska mùa hè', note: 'Anchorage · Turnagain Arm · sông băng · Seward', cover: 'doanAlaskaTurnagain',
     photos: ['doanAlaskaTurnagain', 'doanAlaskaSongBang', 'doanAlaskaTuyet', 'doanAlaskaSealife', 'buaCuaSeattle'] },
-  { title: 'Utah – Arizona tự lái', note: 'Arches · Monument Valley · những cung đường đá đỏ', cover: 'monumentValley',
-    photos: ['monumentValley', 'monumentXe', 'archesVom', 'archesDelicate', 'duongArizona'] },
-  { title: 'Bờ Tây di sản & Route 66', note: 'Las Vegas · Route 66 · Antelope Canyon · Zion', cover: 'doanAntelope',
-    photos: ['doanAntelope', 'doanRoute66', 'xeZion', 'lasVegas', 'route66'] },
-  { title: 'Caravan California', note: 'Yosemite · rừng tuyết · bữa tối của đoàn', cover: 'doanYosemite', photos: ['doanYosemite', 'caravanTuyet', 'buaToiDoan'] },
-  { title: 'Fam Caravan 2026', note: 'Đoàn đại lý trải nghiệm', cover: 'doanArizona', photos: ['doanArizona', 'vachDaDo'] },
-  { title: 'Đông Tây Hoa Kỳ', note: 'Washington DC mùa hoa anh đào', cover: 'hoaAnhDaoDC', photos: ['hoaAnhDaoDC'] },
 ];
+export const albumById = (id: AlbumId) => ALBUMS.find((a) => a.id === id)!;
 
 // Video: danh sách phát "tải lên" của kênh YouTube tự cập nhật khi đăng video mới.
 export const YOUTUBE_UPLOADS_PLAYLIST = 'UU1swlbrZ--gJxWQYFlVSCaw';
@@ -133,4 +207,23 @@ export const YOUTUBE_VIDEOS: { id: string; title: string; topic: VideoTopic }[] 
   { id: '1DliZW5xxyg', title: 'Visa du lịch Mỹ – những điều cần biết (phần 1)', topic: 'cam-nang' },
   { id: 'Uvm4lboQGEs', title: 'Du lịch Mỹ: visa Mỹ', topic: 'cam-nang' },
 ];
+// YouTube Shorts (video dọc) của kênh — chỉ chọn video về du lịch Mỹ.
+export const YOUTUBE_SHORTS: { id: string; title: string }[] = [
+  { id: 'uV0ugPPl5Tk', title: 'Khoảnh khắc đẹp sau mỗi hành trình Caravan USA' },
+  { id: 'SGczrF0r4p4', title: 'Nước Mỹ rộng đến đâu? Từ núi Whitney đến Death Valley' },
+  { id: 'alK7sZav-Kc', title: 'Thuê xe ở Mỹ lần đầu: nên kiểm tra gì trước khi đặt?' },
+  { id: 'O_iUwEr56xM', title: 'Ngồi xe lâu khi road trip Mỹ: chuẩn bị thế nào?' },
+  { id: '_yISlpCEtC0', title: 'Uống thử nước sông băng: có như lời đồn?' },
+  { id: 'X-MoIwIyyPE', title: 'Lần đầu đến Mỹ: điều gì khiến bạn bất ngờ nhất?' },
+  { id: '7Q4Q19EsDLU', title: 'Vì sao New York và California chênh nhau 3 tiếng?' },
+  { id: 'AVEDNdx7Fjo', title: 'Ẩm thực Mỹ có gì? Từ BBQ đến món Việt ở Little Saigon' },
+  { id: 'FYaLnmBlHrw', title: 'Du lịch Mỹ và châu Âu khác nhau thế nào?' },
+  { id: 'op2zzpJIMo0', title: 'Lịch sử và văn hoá Mỹ: bắt đầu tìm hiểu từ đâu?' },
+  { id: 'eydYETnkEhg', title: 'Lần đầu đưa "nóc nhà" sang Mỹ du lịch cùng Phượt Mỹ' },
+  { id: 'iW3o0HRSHEk', title: 'Cái kết của việc ham đi du lịch Mỹ "bờ bụi"' },
+];
+// Tra tiêu đề video (thường hoặc Shorts) theo mã — dùng cho mục "Video liên quan" trong bài viết.
+export const videoById = (id: string) =>
+  YOUTUBE_VIDEOS.find((v) => v.id === id) ?? YOUTUBE_SHORTS.find((v) => v.id === id);
+export const isShort = (id: string) => YOUTUBE_SHORTS.some((v) => v.id === id);
 export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;

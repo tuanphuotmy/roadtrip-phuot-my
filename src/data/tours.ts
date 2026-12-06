@@ -1,7 +1,7 @@
 // DỮ LIỆU TOUR — thêm/sửa tour chỉ cần sửa file này.
 // Trạng thái: early = Mở đăng ký sớm · open = Đang nhận khách · year = Nhận đặt quanh năm
 //             soon = Sắp ra mắt · sample = Lịch trình mẫu (thiết kế riêng theo nhóm)
-import type { MediaKey } from './media';
+import type { AlbumId, MediaKey } from './media';
 
 export type TourStatus = 'early' | 'open' | 'year' | 'soon' | 'sample';
 
@@ -30,6 +30,7 @@ export interface Tour {
   departures?: { date: string; note: string }[];
   image: MediaKey;
   gallery?: MediaKey[];
+  album?: AlbumId; // album ảnh các đoàn hiện trên trang tour (xem ALBUMS trong media.ts)
   overview: string;
   highlights: { title: string; text: string }[];
   spots?: { name: string; text: string; image: MediaKey }[]; // điểm tham quan đặc sắc, có ảnh
@@ -53,6 +54,7 @@ export const STATUS_LABEL: Record<TourStatus, string> = {
 export const TOURS: Tour[] = [
   {
     slug: 'phuot-my-autumn-us-canada',
+    album: 'my-canada',
     name: 'Xuyên biên giới Hoa Kỳ & Canada – hành trình mùa thu',
     short: '14 ngày qua Seattle, Vancouver, Victoria, Banff, Glacier và Yellowstone.',
     duration: '14 ngày 13 đêm',
@@ -140,6 +142,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'c2-caravan-california',
+    album: 'california',
     name: 'C2 Road trip California: sa mạc, rừng và biển',
     short: '10 ngày caravan tự lái: 3 vườn quốc gia, 2 sa mạc, 5 thành phố, hơn 3.000 km.',
     duration: '10 ngày 9 đêm',
@@ -220,6 +223,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'dong-tay-hoa-ky',
+    album: 'dong-tay',
     name: 'Đông Tây Hoa Kỳ',
     short: 'Tour ghép đoàn bờ Đông – bờ Tây cho khách lẻ, gia đình và người đi một mình.',
     duration: '10 ngày 9 đêm',
@@ -252,6 +256,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'tot-nghiep-cung-con',
+    album: 'california',
     name: 'Gia đình dự lễ tốt nghiệp của con',
     short: 'Lõi 5 ngày 4 đêm ở Orange County, xoay quanh thời gian bên con; muốn đi thêm thì mở rộng.',
     duration: 'Lõi 5N4Đ + tuỳ chọn',
@@ -285,6 +290,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'mien-tay-hoa-ky-tour-rieng',
+    album: 'bo-tay',
     name: 'Miền Tây Hoa Kỳ – tour riêng',
     short: 'Tour riêng cố định cho nhóm 4–12 khách từ Việt Nam: California, Las Vegas, Arizona, Utah.',
     duration: 'Theo nhóm',
@@ -319,6 +325,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'mien-dong-hoa-ky-tour-rieng',
+    album: 'dong-tay',
     name: 'Miền Đông Hoa Kỳ – tour riêng',
     short: 'Tour riêng cho nhóm 4–12 khách: New York, Washington DC, Niagara, Boston.',
     duration: 'Theo nhóm',
@@ -342,6 +349,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'doan-khen-thuong-doanh-nghiep',
+    album: 'fam-2026',
     name: 'Đoàn khen thưởng & tri ân khách hàng doanh nghiệp',
     short: 'Thiết kế theo mục tiêu doanh nghiệp: khen thưởng, tri ân, gặp đối tác, hội chợ.',
     duration: 'Theo yêu cầu',
@@ -362,6 +370,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'caravan-mississippi',
+    album: 'noel',
     name: 'Caravan dọc sông Mississippi',
     short: 'Tuyến caravan mới xuôi theo sông Mississippi về miền Nam nước Mỹ.',
     duration: 'Đang hoàn thiện',
@@ -380,6 +389,7 @@ export const TOURS: Tour[] = [
   // ===== Lịch trình mẫu từ site cũ (giữ giá đã công bố) =====
   {
     slug: 'mobihome-rv-roadtrip',
+    album: 'my-canada',
     name: 'Trải nghiệm RV cao cấp',
     short: 'Sống trên nhà di động, camping trong công viên quốc gia Tây Bắc Hoa Kỳ.',
     duration: '10–14 ngày',
@@ -400,6 +410,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'self-drive-national-parks',
+    album: 'utah-arizona',
     name: 'Tự lái công viên quốc gia',
     short: 'Tự lái qua Grand Canyon, Zion, Bryce Canyon, Antelope Canyon, Horseshoe Bend.',
     duration: '7–10 ngày',
@@ -427,6 +438,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'family-roadtrip',
+    album: 'california',
     name: 'Road trip gia đình',
     short: 'California – Nevada cho gia đình có trẻ nhỏ: Universal Studios, biển California, Grand Canyon.',
     duration: '8–12 ngày',
@@ -444,6 +456,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'hawaii-roadtrip',
+    album: 'noel',
     name: 'Phượt đảo Hawaii',
     short: 'Big Island – Maui: núi lửa, Road to Hana, lặn ngắm rùa biển.',
     duration: '6–8 ngày',
@@ -460,6 +473,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'west-coast-adventure',
+    album: 'california',
     name: 'Phiêu lưu Bờ Tây',
     short: 'Từ Seattle đến San Diego theo Pacific Coast Highway qua Big Sur và rừng Redwood.',
     duration: '12–16 ngày',
@@ -477,6 +491,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'autumn-foliage',
+    album: 'dong-tay',
     name: 'Mùa thu lá đỏ New England',
     short: 'Vermont – New Hampshire – Maine: cung đường lá vàng, làng cổ, Acadia.',
     duration: '9–12 ngày',

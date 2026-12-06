@@ -39,11 +39,11 @@ function ContactList() {
 export function About() {
   return (
     <>
-      <Seo title="Về Phượt Mỹ" description={`${SITE.legalName} – đơn vị tour Mỹ cho khách Việt, trụ sở tại California. ${SITE.motto}.`} image="buaToiDoan" />
+      <Seo title="Về Phượt Mỹ" description={`${SITE.legalName} – đơn vị tour Mỹ cho khách Việt, trụ sở tại California. ${SITE.motto}.`} image="heroUtah" />
       <PageHero title="Về Phượt Mỹ" intro={`${SITE.motto}. ${SITE.tagline}.`} crumbs={[{ name: 'Trang chủ', to: '/' }, { name: 'Về Phượt Mỹ' }]} />
       <Section className="!pt-6">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-center">
-          <Media k="buaToiDoan" priority className="h-60 w-full rounded-lg lg:h-96" sizes="(max-width: 1024px) 100vw, 600px" />
+          <Media k="heroUtah" priority className="h-60 w-full rounded-lg lg:h-96" sizes="(max-width: 1024px) 100vw, 600px" showCaption />
           <div className="space-y-4 text-[17px] leading-[28px]">
             <p>{SITE.legalName} là công ty du lịch có trụ sở tại Santa Ana, California, chuyên tour road trip và caravan khắp nước Mỹ, Canada cho khách Việt.</p>
             <p>Người sáng lập – anh Tuấn Phùng – có 20 năm làm du lịch trải nghiệm và kết nối giao thương Việt – Mỹ. Đội ngũ người Việt tại Mỹ đi cùng đoàn, cùng một văn phòng đại diện tại Hà Nội hỗ trợ hồ sơ và tư vấn trước chuyến đi.</p>
@@ -83,11 +83,11 @@ export function About() {
 export function Agents() {
   return (
     <>
-      <Seo title="Hợp tác đại lý – Land tour Mỹ" description="Phượt Mỹ cung cấp land tour tại Mỹ cho công ty du lịch Việt Nam: báo giá theo đoàn, hợp đồng nguyên tắc song ngữ, đội ngũ người Việt tại California." image="doanArizona" />
+      <Seo title="Hợp tác đại lý – Land tour Mỹ" description="Phượt Mỹ cung cấp land tour tại Mỹ cho công ty du lịch Việt Nam: báo giá theo đoàn, hợp đồng nguyên tắc song ngữ, đội ngũ người Việt tại California." image="hopDoanTour100" />
       <PageHero title="Hợp tác đại lý" intro="Dịch vụ land tour tại Mỹ cho công ty du lịch Việt Nam — anh chị bán tour, Phượt Mỹ lo phần mặt đất." crumbs={[{ name: 'Trang chủ', to: '/' }, { name: 'Đại lý' }]} />
       <Section className="!pt-6">
         <div className="grid gap-6 lg:grid-cols-2">
-          <Media k="doanArizona" priority className="h-60 w-full rounded-lg lg:h-full" sizes="(max-width: 1024px) 100vw, 600px" showCaption />
+          <Media k="hopDoanTour100" priority className="h-60 w-full rounded-lg lg:h-full" sizes="(max-width: 1024px) 100vw, 600px" showCaption />
           <div>
             <h2 className="mb-2 font-display text-2xl font-bold">Đối tác nhận được gì</h2>
             <ul className="list-disc space-y-2 pl-5 text-[17px] leading-[26px]">
