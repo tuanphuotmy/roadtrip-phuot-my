@@ -36,7 +36,7 @@ export default function Home() {
         <HeroSlider slides={HERO_SLIDES} onIndex={setSlide} className="h-[300px] w-full sm:h-[420px] lg:h-[620px]" />
         <div className={`bg-navy px-4 pb-7 pt-6 text-cream transition-opacity duration-700 lg:absolute lg:bottom-10 lg:left-[max(1.5rem,calc((100vw-1200px)/2+1.5rem))] lg:max-w-xl lg:rounded-2xl lg:p-8 ${slide === 'heroBanner' ? 'lg:pointer-events-none lg:opacity-0' : ''}`}>
           <p className="text-[13px] font-bold uppercase tracking-wider text-sky">Road trip · Tour ghép · Tour riêng</p>
-          <h1 className="mt-3 font-display text-[38px] font-extrabold leading-[44px] lg:text-[52px] lg:leading-[58px]">Đi để sống, không để xem</h1>
+          <h1 className="mt-3 font-display text-[38px] font-extrabold leading-[44px] lg:text-[52px] lg:leading-[58px]">Đi Mỹ để sống, không chỉ để xem !</h1>
           <p className="mt-3 text-[17px] leading-[27px]">Hành trình Mỹ, Canada và liên tuyến cho khách Việt. Đội ngũ người Việt tại California đi cùng anh chị từ lúc lên kế hoạch đến ngày về.</p>
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
             <Link to="/tour" className="flex h-[52px] items-center justify-center rounded-lg bg-cream px-6 font-bold text-navy">Xem tour đang mở bán</Link>

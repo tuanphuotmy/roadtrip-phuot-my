@@ -39,7 +39,7 @@ function ContactList() {
 // Điểm khác biệt của tour Phượt Mỹ (trang Về Phượt Mỹ)
 const DIFFS: { icon: 'car' | 'users' | 'leaf' | 'pin' | 'route' | 'chat'; title: string; text: string }[] = [
   { icon: 'car', title: 'Caravan tự lái, xe riêng', text: 'Đoàn tự cầm lái dàn xe hoặc đi xe riêng có tài xế, dừng ở nơi mình thích thay vì ngồi xe buýt lớn.' },
-  { icon: 'leaf', title: 'Đi để sống, không để xem', text: 'Nấu bữa tối giữa rừng, ngắm hoàng hôn trên sa mạc, sống nhịp của người bản địa.' },
+  { icon: 'leaf', title: 'Đi Mỹ để sống, không chỉ để xem !', text: 'Nấu bữa tối giữa rừng, ngắm hoàng hôn trên sa mạc, sống nhịp của người bản địa.' },
   { icon: 'users', title: 'Người Việt đi cùng đoàn', text: 'Đội ngũ người Việt tại Mỹ đồng hành suốt hành trình, khách không lo rào cản ngôn ngữ.' },
   { icon: 'pin', title: 'Đơn vị tại Mỹ', text: 'Trụ sở ở Santa Ana, California: tự điều hành tại chỗ, có văn phòng Hà Nội hỗ trợ hồ sơ.' },
   { icon: 'route', title: 'Cung đường độc đáo', text: 'Từ Route 66, Utah – Arizona đến liên tuyến Mỹ – Canada và Alaska.' },
@@ -50,21 +50,21 @@ const FOUNDER = [
   '20 năm làm du lịch trải nghiệm tại Mỹ',
   'Kết nối giao thương Việt – Mỹ, xúc tiến và hội chợ cho doanh nghiệp Việt vào thị trường Mỹ',
   'Sống và điều hành Phượt Mỹ tại California',
-  'Triết lý thương hiệu: “Đi để sống, không để xem” · Vui khỏi nghĩ',
+  'Triết lý thương hiệu: “Đi Mỹ để sống, không chỉ để xem !”',
 ];
 
 export function About() {
   return (
     <>
-      <Seo title="Về Phượt Mỹ" description={`${SITE.legalName} – đơn vị tour Mỹ cho khách Việt, trụ sở tại California. ${SITE.motto}.`} image="heroUtah" />
-      <PageHero title="Về Phượt Mỹ" intro={`${SITE.motto}. ${SITE.tagline}.`} crumbs={[{ name: 'Trang chủ', to: '/' }, { name: 'Về Phượt Mỹ' }]} />
+      <Seo title="Về Phượt Mỹ" description={`${SITE.legalName} – đơn vị tour Mỹ cho khách Việt, trụ sở tại California. ${SITE.motto}`} image="doanCaravanMienTay" />
+      <PageHero title="Về Phượt Mỹ" intro={SITE.motto} crumbs={[{ name: 'Trang chủ', to: '/' }, { name: 'Về Phượt Mỹ' }]} />
       <Section className="!pt-6">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-center">
-          <Media k="heroUtah" priority className="h-60 w-full rounded-lg lg:h-96" sizes="(max-width: 1024px) 100vw, 600px" showCaption />
+          <Media k="doanCaravanMienTay" priority className="h-60 w-full rounded-lg lg:h-96" sizes="(max-width: 1024px) 100vw, 600px" showCaption />
           <div className="space-y-4 text-[17px] leading-[28px]">
             <p>{SITE.legalName} là công ty du lịch có trụ sở tại Santa Ana, California, chuyên tour road trip và caravan khắp nước Mỹ, Canada cho khách Việt.</p>
             <p>Người sáng lập – <a href="#tuan-phung" className="font-bold underline">anh Tuấn Phùng</a> – có 20 năm làm du lịch trải nghiệm và kết nối giao thương Việt – Mỹ. Đội ngũ người Việt tại Mỹ đi cùng đoàn, cùng một văn phòng đại diện tại Hà Nội hỗ trợ hồ sơ và tư vấn trước chuyến đi.</p>
-            <p>Triết lý của chúng tôi gói trong một câu: <strong>“{SITE.motto}”</strong>. Mỗi hành trình được thiết kế để khách sống cùng nước Mỹ — nấu bữa tối giữa rừng, lái xe trên những cung đường đẹp — thay vì chỉ đi qua và chụp ảnh.</p>
+            <p>Triết lý của chúng tôi gói trong một câu: <strong>“{SITE.motto}”</strong> Mỗi hành trình được thiết kế để khách sống cùng nước Mỹ — nấu bữa tối giữa rừng, lái xe trên những cung đường đẹp — thay vì chỉ đi qua và chụp ảnh.</p>
           </div>
         </div>
       </Section>
@@ -88,7 +88,7 @@ export function About() {
             <p className="text-sm font-bold uppercase tracking-wider text-sky">Người sáng lập</p>
             <h2 className="mt-1 font-display text-3xl font-extrabold">Tuấn Phùng <span className="text-sky">· Tuấn Mỹ</span></h2>
             <p className="mt-1 opacity-90">Giám đốc {SITE.legalName} · Santa Ana, California</p>
-            <blockquote className="mt-4 border-l-4 border-sky pl-4 font-display text-xl italic leading-8">“Không đi Mỹ để xem. Đi Mỹ để sống.”</blockquote>
+            <blockquote className="mt-4 border-l-4 border-sky pl-4 font-display text-xl italic leading-8">“Đi Mỹ để sống, không chỉ để xem !”</blockquote>
             <ul className="mt-5 grid gap-2 sm:grid-cols-2">
               {FOUNDER.map((f) => (
                 <li key={f} className="flex items-start gap-2 leading-6"><Icon name="check" size={18} className="mt-1 shrink-0 text-sky" />{f}</li>

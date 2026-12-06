@@ -54,7 +54,7 @@ export const NAV: NavGroup[] = [
     label: 'Về Phượt Mỹ',
     to: '/ve-phuot-my',
     items: [
-      { label: 'Câu chuyện & đội ngũ', note: 'Đi để sống, không để xem', to: '/ve-phuot-my' },
+      { label: 'Câu chuyện & đội ngũ', note: 'Đi Mỹ để sống, không chỉ để xem !', to: '/ve-phuot-my' },
       { label: 'Hỏi đáp', note: 'Visa, phí công viên, lái xe ở Mỹ', to: '/hoi-dap' },
       { label: 'So sánh tour', note: 'Đặt các tour cạnh nhau để chọn', to: '/so-sanh-tour' },
       { label: 'Dành cho đại lý', note: 'Liên minh bán tour Mỹ', to: '/dai-ly' },

@@ -65,7 +65,7 @@ function orgSchema() {
     '@context': 'https://schema.org',
     '@type': ['TravelAgency', 'LocalBusiness'],
     name: SITE.name,
-    legalName: SITE.legalName,
+    legalName: SITE.registeredName,
     url: SITE.url,
     logo: `${SITE.url}/logo-512.png`,
     image: `${SITE.url}/media/caravan-tuyet.webp`,

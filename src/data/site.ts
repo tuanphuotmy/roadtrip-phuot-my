@@ -2,10 +2,11 @@
 
 export const SITE = {
   name: 'Phượt Mỹ',
-  legalName: 'PHUOT MY LLC',
+  legalName: 'PHƯỢT MỸ',
+  registeredName: 'PHUOT MY LLC', // tên pháp lý, chỉ dùng trong dữ liệu cho Google
   url: 'https://phuotmy.com',
-  tagline: 'Vui khỏi nghĩ',
-  motto: 'Đi để sống, không để xem',
+  tagline: 'Đi Mỹ để sống, không chỉ để xem !',
+  motto: 'Đi Mỹ để sống, không chỉ để xem !',
   description:
     'Tour Mỹ, Canada và liên tuyến cho khách Việt: ghép đoàn từ Việt Nam, caravan tự lái, tour riêng cho gia đình. Đội ngũ người Việt tại California đồng hành suốt chuyến đi.',
   gaId: 'G-Y10189DZC5',
