@@ -6,10 +6,9 @@ import { MEDIA, photoLabel, type MediaKey } from '../data/media';
 // Dừng khi rê chuột/chạm vào, khi tab ẩn, và khi người xem đã bật "giảm chuyển động".
 const INTERVAL = 4500;
 
-export function HeroSlider({ slides, className = '', onIndex }: { slides: readonly MediaKey[]; className?: string; onIndex?: (k: MediaKey) => void }) {
+export function HeroSlider({ slides, className = '' }: { slides: readonly MediaKey[]; className?: string }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
-  useEffect(() => { onIndex?.(slides[i]); }, [i, slides, onIndex]);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
