@@ -28,7 +28,8 @@ export interface Tour {
   style?: string; // nhãn phụ: Caravan tự lái, Xe có tài xế…
   price: { text: string; note?: string; tiers?: { label: string; amount: string; badge?: string }[] };
   departures?: { date: string; note: string }[];
-  image: MediaKey;
+  image: MediaKey; // ảnh bìa: phong cảnh biểu tượng, không ảnh đoàn
+  coverTitle: string; // tên ngắn in trên ảnh bìa
   gallery?: MediaKey[];
   album?: AlbumId; // album ảnh các đoàn hiện trên trang tour (xem ALBUMS trong media.ts)
   overview: string;
@@ -78,8 +79,9 @@ export const TOURS: Tour[] = [
       { date: 'Tháng 5 – 9/2027', note: 'Ngày cụ thể đang chốt – đăng ký sớm để giữ chỗ' },
       { date: 'Từ cuối tháng 8/2027', note: 'Cực quang chỉ có ở chuyến từ cuối tháng 8' },
     ],
-    image: 'akTurnagainArm',
-    gallery: ['akTurnagainArm', 'akCucQuangChoKeo', 'akTauNgamSongBang', 'akChoKeo', 'akHoXanhSongBang'],
+    image: 'akHoXanhSongBang',
+    coverTitle: 'Alaska',
+    gallery: ['akHoXanhSongBang', 'akTurnagainArm', 'akCucQuangChoKeo', 'akTauNgamSongBang', 'akChoKeo'],
     overview:
       'Hành trình caravan 12 ngày đến vùng đất hoang sơ nhất nước Mỹ: nhận xe ở Anchorage, theo cung Seward Highway ra vịnh Resurrection đi tàu ngắm sông băng, cưỡi chó kéo hoặc bay trực thăng đáp lên sông băng, vào Vườn quốc gia Denali dưới chân đỉnh núi cao nhất Bắc Mỹ, rồi lên Fairbanks hai đêm săn cực quang, thăm nhà Ông già Noel ở North Pole và đường ống dầu xuyên Alaska. Chặng cuối bay về Seattle tham quan thành phố và nhà máy Boeing ở Everett.',
     spots: [
@@ -145,8 +147,9 @@ export const TOURS: Tour[] = [
       ],
     },
     departures: [{ date: 'Mùa thu 2027', note: 'Ngày cụ thể đang chốt – đăng ký để giữ chỗ sớm' }],
-    image: 'doanAlberta',
-    gallery: ['doanAlberta', 'capDoiAlberta', 'doanVancouver', 'glacierGoingToTheSun', 'yellowstoneGrandPrismatic'],
+    image: 'moraineLake',
+    coverTitle: 'Hoa Kỳ & Canada',
+    gallery: ['moraineLake', 'doanAlberta', 'capDoiAlberta', 'doanVancouver', 'glacierGoingToTheSun'],
     featured: true,
     overview:
       'Trong 14 ngày, đoàn đi qua hai quốc gia Bắc Mỹ: từ Seattle bên bờ Thái Bình Dương, làng Bavaria Leavenworth giữa dãy Cascade, nhà máy Boeing Everett, vượt biên giới ở Peace Arch sang Vancouver, đi phà ra đảo Victoria, qua thung lũng rượu vang Okanagan, lên dãy Rockies với Banff, Lake Louise và sông băng Columbia, rồi quay về Mỹ qua Glacier National Park, vùng đất người Blackfeet và kết thúc ở Yellowstone.',
@@ -226,8 +229,9 @@ export const TOURS: Tour[] = [
     style: 'Caravan tự lái',
     price: { text: 'Từ 89,9 triệu', note: 'Giá tham khảo; báo giá chi tiết theo gói dịch vụ và số xe.' },
     departures: [{ date: 'Tháng 3 – 12/2027', note: 'Liên hệ để chọn ngày khởi hành' }],
-    image: 'doanYosemite',
-    gallery: ['doanYosemite', 'sequoiaTunnelLog', 'calSequoiaSherman', 'calLakeTahoe', 'bigSurHighway1', 'route395AlabamaHills', 'caravanTuyet', 'buaToiDoan'],
+    image: 'bigSurHighway1',
+    coverTitle: 'Cung Đường Biển California',
+    gallery: ['bigSurHighway1', 'doanYosemite', 'sequoiaTunnelLog', 'calSequoiaSherman', 'calLakeTahoe'],
     featured: true,
     overview:
       'Hành trình caravan 10 ngày qua cung đường biển Thái Bình Dương và vùng núi rừng Nam Bắc California: San Francisco, thung lũng rượu Napa, hồ Lake Tahoe, bảo tàng xe cổ ở Reno, cung đường 395, Thung Lũng Chết, rừng cây khổng lồ Sequoia, Yosemite, Big Sur và Silicon Valley.',
@@ -309,8 +313,9 @@ export const TOURS: Tour[] = [
     style: 'Hai hạng: 3★ và 4★',
     price: { text: 'Từ 89,9 triệu', note: 'Hai lựa chọn tiêu chuẩn 3★ và 4★. Mùa khởi hành tháng 3 – 10. Tuỳ chọn Tijuana (Mexico) phụ thu $150/người.' },
     departures: [{ date: 'Tháng 3 – 10/2027', note: '2–3 đoàn mỗi tháng, cao điểm tháng 5 – 8' }],
-    image: 'dtLincoln',
-    gallery: ['dtLincoln', 'dtTuDo', 'dtLasVegas', 'tjChuTijuana', 'dtHollywood'],
+    image: 'coverManhattan',
+    coverTitle: 'Đông Tây Hoa Kỳ',
+    gallery: ['coverManhattan', 'dtLincoln', 'dtTuDo', 'dtLasVegas', 'tjChuTijuana'],
     featured: true,
     overview:
       'Sản phẩm chủ lực của Phượt Mỹ cho người lần đầu đi Mỹ: 10 ngày đi cả hai bờ nước Mỹ, bay qua Đài Bắc. Bờ Đông với New York, Philadelphia và thủ đô Washington DC; bay đêm sang bờ Tây để ngắm Red Rock Canyon và Las Vegas, lái qua sa mạc Mojave về San Diego, tuỳ chọn ghé Tijuana phía Mexico, thăm Little Saigon – Phước Lộc Thọ rồi kết thúc ở Hollywood và biển Santa Monica. Lịch khởi hành cố định, có trưởng đoàn đi cùng.',
@@ -368,7 +373,8 @@ export const TOURS: Tour[] = [
     seasons: ['mua-xuan', 'mua-he'],
     style: 'Tour riêng, xe 7 chỗ hoặc 9–10 chỗ',
     price: { text: 'Báo giá theo gia đình', note: 'Nhóm cơ bản 5 khách. Nơi ở chủ yếu Airbnb/homestay nguyên căn.' },
-    image: 'illusGraduation',
+    image: 'coverTotNghiep',
+    coverTitle: 'Dự Lễ Tốt Nghiệp Của Con',
     overview:
       'Chương trình lõi ngắn và nhẹ: đón gia đình, ổn định chỗ ở tại Orange County, dự lễ tốt nghiệp, dành thời gian bên con; ngày thứ 5 để con lo giấy tờ, mua sắm rồi bay về hoặc đi tiếp. Gia đình muốn đi thêm có hai lựa chọn mở rộng.',
     highlights: [
@@ -402,8 +408,9 @@ export const TOURS: Tour[] = [
     style: 'Xe 7 chỗ (4–5 khách) hoặc 12–15 chỗ (6–11 khách)',
     price: { text: 'Báo giá riêng', note: 'Giá gồm xe, nơi ở 4★ hoặc homestay đặc biệt, hướng dẫn viên. Các khoản khác có bảng giá tuỳ chọn.' },
     departures: [{ date: 'Quanh năm', note: 'Ưu tiên tháng 5 – 7 và 9 – 12' }],
-    image: 'doanArizona',
-    gallery: ['doanArizona', 'vachDaDo', 'lasVegas'],
+    image: 'coverGrandCanyon',
+    coverTitle: 'Miền Tây Hoa Kỳ',
+    gallery: ['coverGrandCanyon', 'doanArizona', 'vachDaDo', 'lasVegas'],
     overview:
       'Một chương trình cố định cho nhóm riêng từ Việt Nam, cùng điểm đầu và điểm cuối, đi qua California, Nevada (Las Vegas), Arizona và Utah. Nhóm càng nhỏ càng linh hoạt nhịp đi.',
     spots: [
@@ -437,7 +444,8 @@ export const TOURS: Tour[] = [
     style: 'Xe 7 chỗ (4–5 khách) hoặc 12–15 chỗ (6–11 khách)',
     price: { text: 'Báo giá riêng', note: 'Giá gồm xe, nơi ở 4★ hoặc homestay đặc biệt, hướng dẫn viên.' },
     departures: [{ date: 'Cuối tháng 3 – 7, tháng 9 – 10, tháng 12', note: 'Theo lịch nhóm' }],
-    image: 'hoaAnhDaoDC',
+    image: 'coverDcHoaAnhDao',
+    coverTitle: 'Miền Đông Hoa Kỳ',
     overview:
       'Chương trình riêng cố định cho bờ Đông nước Mỹ, cùng điểm đầu và điểm cuối, đi New York, Washington DC, thác Niagara và Boston.',
     highlights: [
@@ -459,7 +467,8 @@ export const TOURS: Tour[] = [
     countries: ['my', 'lien-tuyen'],
     seasons: [],
     price: { text: 'Báo giá riêng' },
-    image: 'buaToiDoan',
+    image: 'coverLasVegas',
+    coverTitle: 'Đoàn Khen Thưởng',
     overview:
       'Phượt Mỹ có kinh nghiệm tổ chức đoàn khen thưởng, tri ân khách hàng và đưa doanh nghiệp Việt tham gia hội chợ, xúc tiến thương mại tại Mỹ. Lịch trình, hạng dịch vụ và hoạt động gắn kết được thiết kế theo mục tiêu của doanh nghiệp.',
     highlights: [
@@ -481,7 +490,8 @@ export const TOURS: Tour[] = [
     seasons: [],
     style: 'Caravan tự lái',
     price: { text: 'Nhận tin sớm' },
-    image: 'illusRiver',
+    image: 'coverMississippi',
+    coverTitle: 'Dọc Sông Mississippi',
     overview: 'Phượt Mỹ đang hoàn thiện lịch trình tuyến caravan dọc sông Mississippi xuống miền Nam nước Mỹ. Để lại thông tin để nhận lịch trình đầu tiên.',
     highlights: [{ title: 'Tuyến mới', text: 'Lịch trình đang được hoàn thiện.' }],
   },
@@ -500,7 +510,8 @@ export const TOURS: Tour[] = [
     seasons: ['mua-he'],
     style: 'RV / Motorhome',
     price: { text: 'Từ 85 triệu', note: 'Cho 2 người, đã gồm thuê RV 10 ngày.' },
-    image: 'caravanTuyet',
+    image: 'coverRv',
+    coverTitle: 'Roadtrip Bằng RV',
     overview: 'Lịch trình mẫu trải nghiệm RV: nhà di động tiện nghi, tự do khám phá theo nhịp riêng, cắm trại tại công viên quốc gia, có hỗ trợ 24/7. Liên hệ để nhận lịch trình chi tiết theo nhóm.',
     highlights: [
       { title: 'Nhà di động', text: 'Bếp, phòng tắm, giường ngủ trên xe.' },
@@ -523,6 +534,7 @@ export const TOURS: Tour[] = [
     price: { text: 'Từ 79,9 triệu', note: 'Giá cho 1 khách, gồm vé máy bay, xe, homestay, vé tham quan, bữa sáng và bữa tối, bảo hiểm du lịch.' },
     departures: [{ date: 'Tháng 2 – 12/2027', note: 'Đang mở bán – liên hệ để chọn ngày khởi hành' }],
     image: 'sdMonumentDuong',
+    coverTitle: 'Miền Tây & Công Viên Quốc Gia',
     gallery: ['sdMonumentDuong', 'sdBanTaiBienUtah', 'famAntelope', 'utazHorseshoe', 'utazValleyFire'],
     overview:
       'Hành trình tự lái 8 ngày tại Mỹ (10 ngày tính từ Việt Nam) xuất phát từ Phoenix: thị trấn ma Goldfield, Vườn quốc gia Rừng Hoá Thạch, các khối đá đỏ Monument Valley trên đất Navajo, cột mốc bốn bang Four Corners, thị trấn Page với Antelope Canyon và Horseshoe Bend, rồi qua Valley of Fire về Las Vegas trước khi quay lại Phoenix bay về.',
@@ -572,7 +584,8 @@ export const TOURS: Tour[] = [
     countries: ['my'],
     seasons: ['mua-he'],
     price: { text: 'Từ 95 triệu', note: 'Cho gia đình 4 người (2 người lớn + 2 trẻ em).' },
-    image: 'lasVegas',
+    image: 'sdDuongAgathla',
+    coverTitle: 'Road Trip Gia Đình',
     overview: 'Lịch trình mẫu cho gia đình có trẻ em: Universal Studios, biển California, Grand Canyon, khách sạn gia đình có bể bơi, hoạt động hợp mọi lứa tuổi. Liên hệ để thiết kế theo tuổi các con.',
     highlights: [{ title: 'Hợp trẻ em', text: 'Chặng xe vừa phải, nhiều hoạt động vui chơi.' }],
     destinations: ['las-vegas', 'grand-canyon'],
@@ -590,7 +603,8 @@ export const TOURS: Tour[] = [
     countries: ['my'],
     seasons: ['mua-xuan', 'mua-he', 'mua-thu', 'mua-dong'],
     price: { text: 'Từ 78 triệu', note: 'Cho 2 người, đã gồm thuê xe 7 ngày.' },
-    image: 'illusOcean',
+    image: 'coverHawaii',
+    coverTitle: 'Hawaii',
     overview: 'Lịch trình mẫu khám phá Hawaii: núi lửa, bãi biển độc đáo, cung đường Road to Hana, lặn ngắm rùa biển. Liên hệ để nhận lịch trình chi tiết.',
     highlights: [{ title: 'Road to Hana', text: 'Cung đường ven biển nổi tiếng của Maui.' }],
   },
@@ -607,7 +621,8 @@ export const TOURS: Tour[] = [
     countries: ['my'],
     seasons: ['mua-he', 'mua-thu'],
     price: { text: 'Từ 125 triệu', note: 'Cho 2 người, đã gồm thuê xe 14 ngày.' },
-    image: 'doanYosemite',
+    image: 'coverRedwood',
+    coverTitle: 'Bờ Tây',
     overview: 'Lịch trình mẫu dọc bờ Tây: Pacific Coast Highway qua Big Sur, rừng Redwood, năm thành phố Seattle, Portland, San Francisco, Los Angeles, San Diego. Liên hệ để nhận lịch trình chi tiết.',
     highlights: [{ title: 'Pacific Coast Highway', text: 'Cung đường ven biển từ Bắc xuống Nam.' }],
     destinations: ['yosemite'],
@@ -626,8 +641,9 @@ export const TOURS: Tour[] = [
     seasons: ['mua-thu'],
     style: 'Xe 7 chỗ hoặc 12–15 chỗ, có tài xế',
     price: { text: 'Từ 88 triệu', note: 'Cho 2 người, đã gồm thuê xe 13 ngày. Liên hệ để nhận báo giá theo số khách và hạng khách sạn.' },
-    image: 'illusAutumn',
-    gallery: ['illusAutumn', 'hoaAnhDaoDC', 'illusForest'],
+    image: 'coverVermont',
+    coverTitle: 'Mùa Thu New England',
+    gallery: ['coverVermont', 'illusAutumn', 'hoaAnhDaoDC', 'illusForest'],
     overview:
       'Vòng cung 14 ngày qua những nơi đẹp nhất của mùa thu Đông Bắc Hoa Kỳ: khởi đầu ở New York, xuống Philadelphia và Washington DC, ghé Amish Farm and House ở Lancaster, qua Harrisburg rồi vào rừng quốc gia Allegheny, sang thác Niagara, ngược lên Vermont và New Hampshire giữa cao điểm lá đỏ, qua Boston và Connecticut rồi trở về New York. Mỗi ngày lái xe vừa phải, tối ngủ gần điểm tham quan hôm sau.',
     spots: [

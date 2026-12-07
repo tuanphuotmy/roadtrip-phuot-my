@@ -69,23 +69,30 @@ export function StatusBadge({ tour, className = '' }: { tour: Tour; className?: 
   );
 }
 
-export function TourCard({ tour, compact }: { tour: Tour; compact?: boolean }) {
+/** Thẻ tour: bìa thống nhất = ảnh phong cảnh + lớp tối dưới đáy + tên ngắn, thời lượng, giá */
+export function TourCard({ tour }: { tour: Tour }) {
   return (
     <Link to={`/tour/${tour.slug}`} className="group flex h-full flex-col overflow-hidden rounded-lg border-[1.5px] border-line bg-white transition hover:shadow-lg">
-      <div className="relative">
-        <Media k={tour.image} className={compact ? 'h-44 w-full' : 'h-48 w-full lg:h-52'} sizes="(max-width: 768px) 80vw, 400px" />
+      <div className="relative aspect-[4/3] overflow-hidden">
+        <Media k={tour.image} className="h-full w-full" sizes="(max-width: 768px) 80vw, 400px" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/25 to-transparent" />
         <StatusBadge tour={tour} className="absolute left-2.5 top-2.5" />
+        <div className="absolute inset-x-0 bottom-0 p-4 text-cream">
+          <p className="font-display text-[26px] font-extrabold leading-[30px] [text-shadow:0_1px_8px_rgba(0,0,0,.45)]">{tour.coverTitle}</p>
+          <div className="mt-2 flex items-end justify-between gap-3">
+            <span className="text-[13px] leading-4 opacity-95">{tour.duration}</span>
+            <span className="shrink-0 rounded bg-cream px-2.5 py-1 text-[15px] font-bold leading-5 text-navy">{tour.price.text}</span>
+          </div>
+        </div>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <span className="text-[13px] text-mountain">{tour.duration}{tour.style ? ` · ${tour.style}` : ''}</span>
-        <h3 className="font-display text-xl font-bold leading-[26px] group-hover:underline">{tour.name}</h3>
+        <h3 className="font-display text-lg font-bold leading-6 group-hover:underline">{tour.name}</h3>
         <p className="text-sm leading-5 text-mountain">{tour.route.join(' · ')}</p>
-        {tour.departures?.[0] && (
-          <p className="flex items-center gap-1.5 text-sm"><Icon name="calendar" size={16} className="text-mountain" /><span><strong>Khởi hành:</strong> {tour.departures[0].date}</span></p>
-        )}
-        <div className="mt-auto flex items-center justify-between border-t border-line pt-3">
-          <span className="text-[17px] font-bold">{tour.price.text}</span>
-          <span className="flex items-center text-sm font-bold">Xem<Icon name="chevronRight" size={18} /></span>
+        <div className="mt-auto flex items-center justify-between border-t border-line pt-3 text-sm">
+          {tour.departures?.[0]
+            ? <span className="flex items-center gap-1.5"><Icon name="calendar" size={16} className="text-mountain" /><span><strong>Khởi hành:</strong> {tour.departures[0].date}</span></span>
+            : <span className="text-mountain">{tour.style}</span>}
+          <span className="flex shrink-0 items-center font-bold">Xem<Icon name="chevronRight" size={18} /></span>
         </div>
       </div>
     </Link>
@@ -106,7 +113,7 @@ export function TourRail({ tours }: { tours: Tour[] }) {
   return (
     <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
       {tours.map((t) => (
-        <div key={t.slug} className="w-[290px] shrink-0 snap-start lg:w-auto"><TourCard tour={t} compact /></div>
+        <div key={t.slug} className="w-[290px] shrink-0 snap-start lg:w-auto"><TourCard tour={t} /></div>
       ))}
     </div>
   );

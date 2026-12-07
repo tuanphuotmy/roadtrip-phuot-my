@@ -185,6 +185,17 @@ export const MEDIA = {
   sdMonumentBinhMinh: p('sd-monument-binh-minh', 'Toàn cảnh các khối đá Monument Valley trong ánh sáng sớm', 1600, 900),
   sdBanTaiBienUtah: p('sd-ban-tai-bien-utah', 'Tuấn Phùng dang tay trên xe bán tải trước biển Welcome to Utah, Monument Valley phía sau', 1600, 901),
   sdGoldfield: p('sd-goldfield', 'Phố gỗ miền Tây ở thị trấn ma Goldfield dưới chân dãy núi Superstition, Arizona', 1600, 1067),
+  // Ảnh bìa tour từ Unsplash (giấy phép Unsplash, dùng thương mại miễn phí)
+  coverManhattan: p('cover-manhattan', 'Toà Empire State và đường chân trời Manhattan lúc hoàng hôn, New York', 1600, 1066),
+  coverDcHoaAnhDao: n('cover-dc-hoa-anh-dao', 'Hoa anh đào nở bên hồ Tidal Basin, Đài tưởng niệm Washington phía sau', 1600, 1065, 'Mùa Hoa Anh Đào, Washington DC'),
+  coverTotNghiep: p('cover-tot-nghiep', 'Tân cử nhân trong áo tốt nghiệp đi dưới hành lang vòm của trường đại học Mỹ', 1600, 1067),
+  coverLasVegas: p('cover-las-vegas', 'Đài phun nước Bellagio và dải đèn Las Vegas Strip về đêm', 1600, 1060),
+  coverMississippi: p('cover-mississippi', 'Tàu hơi nước bánh guồng Natchez trên sông Mississippi ở New Orleans', 1600, 1200),
+  coverRv: n('cover-rv', 'Xe RV chạy trên cung đường núi giữa rừng thông và núi đá', 1600, 1066, 'Roadtrip Bằng Xe RV'),
+  coverHawaii: n('cover-hawaii', 'Bờ biển đá núi lửa và sóng xanh ở Maui, Hawaii', 1600, 1066, 'Bờ Biển Maui, Hawaii'),
+  coverVermont: n('cover-vermont', 'Làng ven hồ giữa rừng lá đỏ mùa thu ở Vermont', 1600, 1280, 'Mùa Thu Lá Đỏ, Vermont'),
+  coverGrandCanyon: n('cover-grand-canyon', 'Hẻm vực Grand Canyon rực màu lúc hoàng hôn', 1600, 1200, 'Grand Canyon, Arizona'),
+  coverRedwood: n('cover-redwood', 'Con đường xuyên rừng cây gỗ đỏ Redwood khổng lồ, nắng xuyên tán', 1600, 1066, 'Rừng Redwood, California'),
   moraineLake: n('moraine-lake', 'Hồ Moraine xanh ngọc dưới Thung lũng Mười Đỉnh, Vườn quốc gia Banff', 800, 481, 'Hồ Moraine, Vườn Quốc Gia Banff', 'Canada'),
   tuanPhung: p('tuan-phung', 'Tuấn Phùng – người sáng lập Phượt Mỹ, đeo micro dẫn đoàn, phía sau là dàn xe caravan và Monument Valley', 720, 720),
   // Ảnh minh hoạ (vẽ) cho chỗ chưa có ảnh thật — thay bằng ảnh thật khi có
